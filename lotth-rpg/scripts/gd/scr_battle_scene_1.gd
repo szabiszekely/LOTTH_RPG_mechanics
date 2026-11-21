@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("debug_button_3"):
 		print("Removing the Savefiles from Directory: ")
 		var_Reset_Remembering.shadowRemoveWorldPath()
+		print("DONE")
 		#player_group.player[1].global_position.y += 7.5521784562331/2
 		#player_group.player[1].global_position.x += 7.5521784562331
 		#player_group.player[1].Bar.queue_free()
