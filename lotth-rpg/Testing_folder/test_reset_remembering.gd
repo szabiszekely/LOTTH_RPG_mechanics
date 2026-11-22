@@ -87,12 +87,12 @@ func shadowLoadFlagsWorld()->void:
 func shadowRemoveWorldPath():
 	DirAccess.remove_absolute(World_type_flags.WORLD_FLAG_SAVE_FILE)
 
-func modifyWorldTypeFlagAt(nameOfTheFlag: String, modification: int) -> void:
-	World_type_flags.set(nameOfTheFlag,modification)
+func modifyWorldTypeFlagAt(nameOfTheFlag: String, modification) -> void:
+	World_type_flags[nameOfTheFlag] = modification
 	shadowSaveFlagsAll()
 
-func checkWorldTypeFlagAt(nameOfTheFlag: String, result: int) -> bool:
-	return saveWorldDict[nameOfTheFlag] == result
+func checkWorldTypeFlagAt(nameOfTheFlag: String, result) -> bool:
+	return World_type_flags[nameOfTheFlag] == result
 
 func readWorldTypeFlags():
 	World_type_flags.getTypeFlags()
@@ -101,19 +101,21 @@ func readWorldTypeFlags():
 ## ---Him---
 func shadowSaveFlagsHim()->void:
 	Him_type_flags.saveHimTypeFlags(saveHimDict)
+	readHimTypeFlags()
 
 func shadowLoadFlagsHim()->void:
 	Him_type_flags.loadHimTypeFlags(saveHimDict)
+	readHimTypeFlags()
 
 func shadowRemoveHimPath():
 	DirAccess.remove_absolute(Him_type_flags.HIM_FLAG_SAVE_FILE)
 
-func modifyHimTypeFlagAt(nameOfTheFlag: String, modification: int) -> void:
-	Him_type_flags.set(nameOfTheFlag,modification)
-	shadowSaveFlagsAll()
+func modifyHimTypeFlagAt(nameOfTheFlag: String, modification) -> void:
+	Him_type_flags[nameOfTheFlag] = modification
+	shadowSaveFlagsHim()
 
-func checkHimTypeFlagAt(nameOfTheFlag: String, result: int) -> bool:
-	return saveHimDict[nameOfTheFlag] == result
+func checkHimTypeFlagAt(nameOfTheFlag: String, result) -> bool:
+	return Him_type_flags[nameOfTheFlag] == result
 
 
 func readHimTypeFlags():
@@ -130,12 +132,12 @@ func shadowLoadFlagsPlayer()->void:
 func shadowRemovePlayerPath():
 	DirAccess.remove_absolute(Player_type_flags.PLAYER_FLAG_SAVE_FILE)
 
-func modifyPlayerTypeFlagAt(nameOfTheFlag: String, modification: int) -> void:
-	Player_type_flags.set(nameOfTheFlag,modification)
+func modifyPlayerTypeFlagAt(nameOfTheFlag: String, modification) -> void:
+	Player_type_flags[nameOfTheFlag] = modification
 	shadowSaveFlagsAll()
 
-func checkPlayerTypeFlagAt(nameOfTheFlag: String, result: int) -> bool:
-	return savePlayerDict[nameOfTheFlag] == result
+func checkPlayerTypeFlagAt(nameOfTheFlag: String, result) -> bool:
+	return Player_type_flags[nameOfTheFlag] == result
 
 
 func readPlayerTypeFlags():

@@ -1,19 +1,20 @@
 [style name="Boxless_Textbox"]
-setting  = ""
 [lspeed=0.1]Can you… [pause=0.2]see Us?
-[lspeed=0.1]You are… [pause=0.2]Here?
+[lspeed=0.1]Are you… [pause=0.2]Here?
 - >Answer<
+	[signal arg="answer"]
 [lspeed=0.1]Oh?
 [lspeed=0.1]It seems you Can…
 [lspeed=0.1]I’m... [pause=0.2]Relieved...
 [lspeed=0.05][shake]Allow me to pull you in for a Moment…[/shake]
 [signal arg="pulling_close"]
+[wait time="20.0"]
 
 [lspeed=0.1]There we Go...
-[lspeed=0.1]...
+[lspeed=0.1]Agh but of Course!
 [lspeed=0.1]You can see it don't You?
 [lspeed=0.1]Your [pause=0.2][b]SOUL[/b]!
-[lspeed=0.1]A being consistent of light and energy contained in this World!
+[lspeed=0.1]A being consistent of light and energy contained in this world's Bound and Logic!
 [lspeed=0.1]Now… [pause=0.2]speak to Me…
 [lspeed=0.1]How may we call this... Being?
 label Your_Name
@@ -30,13 +31,22 @@ label Your_Name
 - Not really
 - I have an idea
 	[lspeed=0.05]Wonderful, but allow me to fill, [pause=0.2]Gaps...
+	[lspeed=0.05]If you don't mind of Course...
+	- don't mind
+	- skip it
+		Then!
+		jump shortcut
 - I know what I need to do
+	Then!
 	jump shortcut
-[lspeed=0.05]We… need You…
+[lspeed=0.05]We… need You… {{your_name}}
 [lspeed=0.05]Right now you, are the only one who can see… [pause=0.4][shake]Us…[/shake]
+[lspeed=0.05]You are but the one of the only one's [pause=0.2] bother to be Here.
 [lspeed=0.05]We… [pause=0.2]need you to find what is broken in Us…
+[lspeed=0.05]Tell us how to [pause=0.2]Improve!
 [lspeed=0.05]We yearn to be… [pause=0.4][shake]Refind…[/shake]
-[lspeed=0.05]We… [pause=0.2]are not perfect, we have… [pause=0.4][shake]Glass shards…[/shake]
-[lspeed=0.05]To be Removed…
+[lspeed=0.05]We… [pause=0.2]are not perfect, we have… [pause=0.4][shake]Rough edges…[/shake]
+[lspeed=0.05]To be Sharpened…
+So!
 label shortcut
 [lspeed=0.05]Let me show You… [pause=0.2]How you can help Us...

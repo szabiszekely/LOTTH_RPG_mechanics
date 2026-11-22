@@ -14,8 +14,10 @@ const  HIM_FLAG_SAVE_FILE = "user://him_flag.dat"
 
 ## Him Type Flags
 var flag0: int = 0 ## How many times you opened the game
+var flag1: int = 0 ## Did you finish the speech
 
 ## Player Restorations
+var playerName: String = "Nobody"
 var RestorePlayer: Dictionary
 
 ## World Restorations
@@ -37,6 +39,13 @@ func loadHimTypeFlags(saveHimDict: Dictionary): ## Load the flags
 		saveHimTypeFlags(saveHimDict)
 	var file = FileAccess.open(HIM_FLAG_SAVE_FILE,FileAccess.READ)
 	saveHimDict = file.get_var()
+	for i in saveHimDict:
+		if i not in ["TypeFlagRoot.gd","resrc_Him_Type_Flags.gd"]:
+			for j in _get_script_property():
+				#print(j)
+				if j.name == i:
+					set(j.name,saveHimDict[i])
+
 	return saveHimDict
 	
 func loadTypeFlagsToMemory(RestoredPlayer:Dictionary,RestoredWorld:Dictionary)->void:

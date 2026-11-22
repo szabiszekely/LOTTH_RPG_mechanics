@@ -68,7 +68,7 @@ variables={
 "MAX_EMP": 0,
 "Magic_Defense": 0,
 "name": "",
-"your_name": "Alex"
+"your_name": "Nobody"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01

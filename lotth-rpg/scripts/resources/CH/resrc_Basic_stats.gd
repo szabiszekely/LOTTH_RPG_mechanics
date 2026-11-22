@@ -6,7 +6,7 @@ extends Resource
 @export var character_speaker: DialogicCharacter ##portait, name, everything the character needs
 @export var Id: int = -1 ##ID of the Enemy
 @export var Sid: int = 0 ##Soul ID of the character, if a character has the same SID that means if that character dies, than it vanishes with it.
-@export_enum("Friend","Enemy") var Friend_or_Foe ##Determines that which side of the character is on
+@export_enum("Friend","Foe") var Friend_or_Foe ##Determines that which side of the character is on
 @export var MAX_HP: int ##Adjustable Max HP
 @export var MAX_ENG: int ##Adjustable Max ENG
 @export_enum("Normal","Player","Feeling","Dream","Memory","Justice") var Soul_Type: int ##Categorized Soul types!

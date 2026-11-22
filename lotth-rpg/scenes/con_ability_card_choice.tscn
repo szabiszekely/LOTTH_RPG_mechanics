@@ -226,9 +226,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 377.0
+offset_left = 370.0
 offset_top = -309.0
-offset_right = 567.0
+offset_right = 560.0
 grow_horizontal = 2
 grow_vertical = 0
 

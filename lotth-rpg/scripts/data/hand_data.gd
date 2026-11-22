@@ -3,13 +3,12 @@ extends Node
 var content : Dictionary
 #Save file we have
 const  SAVE_FILE = "user://itemsavelist.dat"
-const RESRC_WORLD_FLAGS = preload("uid://po2dcodxxvl3")
+const RESRC_RESET_SAVES = preload("uid://po2dcodxxvl3")
 
 #storing data
 func _ready() -> void:
-	RESRC_WORLD_FLAGS.shadowLoadFlagsWorld()
-	
-		
+	RESRC_RESET_SAVES.shadowLoadFlagsWorld()
+	RESRC_RESET_SAVES.shadowLoadFlagsHim()
 	
 	var file = FileAccess.open("res://scripts/data/dsheet_LOTTH_database.json",FileAccess.READ)
 	
@@ -18,8 +17,8 @@ func _ready() -> void:
 	file.close()
 	for i in content["Character"]:
 		var fs = int(i["Sid"])
-		if !RESRC_WORLD_FLAGS.World_type_flags.isInBeastiery(fs):
-			RESRC_WORLD_FLAGS.World_type_flags.updateBeastiery(int(fs),0)
+		if !RESRC_RESET_SAVES.World_type_flags.isInBeastiery(fs):
+			RESRC_RESET_SAVES.World_type_flags.updateBeastiery(int(fs),0)
 
 # Miscellaneous
 
@@ -45,8 +44,9 @@ func get_stats_types(list:Array):
 			temp_dict[index] = dict[i]
 			index += 1
 	return temp_dict
-
  
+#region Item
+
 # Item-------------------------------------------
 
 func get_texture_name(ID = 0):
@@ -155,7 +155,10 @@ func get_item_turn_timer(Name:String):
 		if Name == i["Name"]:
 			return i["Number_Of_turn"]
 
+#endregion
 		
+#region Action
+
 # Actions-------------------------------------------
 
 func get_actions_of_enemy(ID = 0):
@@ -164,7 +167,9 @@ func get_actions_of_enemy(ID = 0):
 		if str(i) != str(0) and typeof(i) != TYPE_FLOAT:
 			content_list.append(i)
 	return content_list
+#endregion
 
+#region Card/Abilites
 # Cards-------------------------------------------
 
 func get_card_damage(Name: String)->int:
@@ -277,6 +282,7 @@ func get_character_sid(Name:String):
 			
 #func get_character_dict():
 	#return content["Character"]
+#endregion
 
 # SAVES THE GAME-------------------------------------------
 
