@@ -10,6 +10,10 @@
 script = ExtResource("2_0qgys")
 scene = ExtResource("1_oxtgq")
 
+[sub_resource type="Resource" id="Resource_4antk"]
+script = ExtResource("2_0qgys")
+scene = ExtResource("3_4antk")
+
 [sub_resource type="Resource" id="Resource_0qgys"]
 script = ExtResource("2_0qgys")
 scene = ExtResource("4_phq77")
@@ -17,10 +21,6 @@ overrides = {
 "behaviour_direction": "Vector2(-1, -1)",
 "name_label_enabled": "false"
 }
-
-[sub_resource type="Resource" id="Resource_4antk"]
-script = ExtResource("2_0qgys")
-scene = ExtResource("3_4antk")
 
 [resource]
 script = ExtResource("5_vdemq")

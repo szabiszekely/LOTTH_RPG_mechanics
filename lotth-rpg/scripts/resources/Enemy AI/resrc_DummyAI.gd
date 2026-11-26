@@ -1,7 +1,7 @@
 extends SetupEnemyAI
 class_name DummyAI
 
-func _EnemyAI(deck):
+func _EnemyAI(_deck):
 	randomize()
 	# I gather data on a varity stuff (like lowest player, strongest player, weakest enemy, closest player, ect)
 	_data_analysis()

@@ -3,10 +3,13 @@ if {name} == "Baller" or {name} == "Baller Lazier":
 	> You started Talking about your favorite food\
 	> Baller became calmer!
 elif {name} == "Him":
-	Test
-	[style name="Speak_Bubble"]
-	Player: Test2
-	Him: Test3
+	You tried to approach a random subject that popped into your mind...
+	It seemed he enjoyed it...
+	[style name="Boxless_Textbox"]
+	[lspeed=0.1]Wonderful Words...
+	[lspeed=0.1]Great Job!
+	[style name="Normal_Textbox"]
+	The words of encouragement echoes in the darkness around you.
 elif {name} == "":
 	> But nobody is here to talk to you.
 elif {name} != "":

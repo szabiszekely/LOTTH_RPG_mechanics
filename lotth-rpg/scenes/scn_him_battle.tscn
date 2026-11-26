@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://bio6jtqwn30c7"
 [node name="Him Battle" type="Node2D"]
 script = ExtResource("1_xf5ok")
 var_Reset_Remembering = ExtResource("2_x750c")
-which_battle = "HIDE"
+which_battle = "a_tutorial"
 
 [node name="RefrenceCrossRoad" parent="." node_paths=PackedStringArray("MainNode", "TurnHandler", "DialogicControl", "PlayerGroup", "EnemyGroup", "Menu", "Order", "AbiCard", "ActButtonHandler", "BagHandler", "RunHandler", "ProCamera", "UI") instance=ExtResource("2_a8tpo")]
 MainNode = NodePath("..")

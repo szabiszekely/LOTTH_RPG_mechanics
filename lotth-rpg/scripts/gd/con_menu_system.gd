@@ -89,9 +89,9 @@ func _process(_delta: float) -> void:
 		# bring up the menu and a static dialouge box
 		Menu_state.MENU:
 			if menu_container == true:
-				if RefrenceNode.MainNode.which_battle != "HIDE":
-					RefrenceNode.DialogicControl._start_dialog("stat_baller")
-					RefrenceNode.DialogicControl._appear_dialog()
+				#if RefrenceNode.MainNode.which_battle != "HIDE":
+					#RefrenceNode.DialogicControl._start_dialog("stat_baller")
+					#RefrenceNode.DialogicControl._appear_dialog()
 				menu_container = false
 		# Bring up the abilities and replaces all of the empty buttons with the ones in the current player deck
 		Menu_state.ABILITES:

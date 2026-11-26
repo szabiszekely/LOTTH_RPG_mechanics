@@ -7,7 +7,9 @@ class_name BattleMain
 @onready var enemy_group: Enemy_group = RefrenceNode.EnemyGroup
 @onready var initiative: new_Initiative = RefrenceNode.InitiativeHandler
 @export var var_Reset_Remembering: Reset_Remembering
-@export_enum("tutorial","battle_1","battle_2","battle_3","stat_baller","HIDE")var which_battle: String = "stat_baller"
+@export_enum("a_tutorial","battle_1","battle_2","battle_3","stat_baller","HIDE")var which_battle: String = "stat_baller"
+
+var current_turn: int = 0
 
 func _ready() -> void:
 	#var_Reset_Remembering.shadowLoadFlagsWorld()
@@ -17,7 +19,7 @@ func _ready() -> void:
 		#if !var_Reset_Remembering.World_type_flags.isInEnemyBeastiery(fs):
 			#var_Reset_Remembering.World_type_flags.updateEnemyBeastiery(fs,0)
 		#
-			
+	Dialogic.VAR.set_variable("current_turn",0)
 	initiative._getting_groups(player_group,enemy_group)
 	initiative._get_the_index_with_order()
 	initiative._get_player_and_enemy_spearated()
@@ -42,11 +44,13 @@ func _reset():
 	for i in player_group.player:
 		i.Bar._reset_action_indicator()
 		i.movement_restriction = false
+	Dialogic.VAR.set_variable("current_turn",Dialogic.VAR.get_variable("current_turn")+1)
+	print(Dialogic.VAR.get_variable("current_turn"))
 	if which_battle != "HIDE":
 		RefrenceNode.DialogicControl._start_dialog(which_battle)
 	else:
 		RefrenceNode.DialogicControl._vanish_dialog()
-		
+	
 
 
 
