@@ -23,3 +23,8 @@ func _on_dialogic_signal(argument:String):
 			RefrenceNode.Menu.menu.show()
 			RefrenceNode.Menu.menu_index = 1
 			RefrenceNode.Menu.switching_buttons()
+			RefrenceNode.Menu.back_to_normal()
+		"bo_appear":
+			RefrenceNode.Menu.menu.show()
+			RefrenceNode.Menu.menu_index = 3
+			RefrenceNode.Menu.switching_buttons()

@@ -33,7 +33,13 @@ func run_appear():
 	self.show()
 	var tweens = get_tree().create_tween()
 	tweens.tween_property(self,"position",Vector2(self.position.x,630.0),0.3).set_trans(Tween.TRANS_QUAD)
-	#print("Run Apear")
+	var spared = 0
+	for i in enemy.enemies:
+		if i.Fight_stats.EMP >= i.Fight_stats.MAX_EMP:
+			spared += 1
+	if spared == len(enemy.enemies):
+		spare.self_modulate = Color.YELLOW 
+		#print("Run Apear")
 	
 func run_disappear():
 	for i in [break_out,spare]:
@@ -71,7 +77,7 @@ func spare_func() -> void:
 		else:
 			print_debug("Can't let them go, they still not reached they Max EMP?")
 	# EMP reached, fight end HERE
-	if spared == len(enemy.enemies):
+	if spared == len(enemy.enemies) and enemy.enemies[0].CharacterName != "Him_Hand":
 		menu.current_state = menu.Menu_state.ALL_GONE
 		menu.vanish()
 		RefrenceNode.DialogicControl._vanish_dialog()
@@ -83,3 +89,20 @@ func spare_func() -> void:
 		instance.gold_gained = 100 ## Automatic money gain
 		instance._write()
 		instance._victory_screen_fade_in()
+	
+	## DELETE THIS SECTION LATER!
+	elif spared == len(enemy.enemies) and enemy.enemies[0].CharacterName == "Him_Hand":
+		menu.current_state = menu.Menu_state.ALL_GONE
+		menu.vanish()
+		break_out.disabled = true
+		spare.disabled = true
+		spare.release_focus()
+		var instance:Victory_Screen = preload("res://scenes/con_victory_screen.tscn").instantiate()
+		RefrenceNode.UI.add_child(instance)
+		instance.gold_gained = 1 ## Automatic money gain
+		instance._write()
+		instance._victory_screen_fade_in()
+		await get_tree().create_timer(3).timeout
+		RefrenceNode.MainNode._reset()
+		instance.queue_free()
+		
