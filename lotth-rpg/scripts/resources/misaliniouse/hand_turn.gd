@@ -90,7 +90,8 @@ func _actions(stack):
 					i = ["pass_character"]
 		elif i[2] != null or !i[2].CharacterIsOut:
 			#if initiative.all_rolls[order_index][-1] != i[2]:
-			i[2]._character_outline_show()
+			if i[2].your_turn_particle_and_outline:
+				i[2]._character_outline_show()
 			enemy_group._get_me_some_of_that_gd_children_enemy()
 			player_group._get_me_some_of_that_gd_children_player()
 	#-------------------------------------------

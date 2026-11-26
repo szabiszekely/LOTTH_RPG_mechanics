@@ -2,6 +2,11 @@
 if {name} == "Baller" or {name} == "Baller Lazier":
 	> You started Talking about your favorite food\
 	> Baller became calmer!
+elif {name} == "Him":
+	Test
+	[style name="Speak_Bubble"]
+	Player: Test2
+	Him: Test3
 elif {name} == "":
 	> But nobody is here to talk to you.
 elif {name} != "":

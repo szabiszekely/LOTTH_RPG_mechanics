@@ -1,0 +1,39 @@
+[style name="Boxless_Textbox"]
+[lspeed=0.1]This is our Home.
+[lspeed=0.1]This is also Your Home.
+[lspeed=0.1]This place where We will Ask.
+[lspeed=0.1]Where the potential Is.
+[lspeed=0.1]You will be shown three Options.
+[lspeed=0.1]A Trial of One on One.
+[lspeed=0.1]A Trial of Two on Three.
+[lspeed=0.1]And a Trial of Four on… [pause=0.2]A Boss
+[lspeed=0.1]Do not be Mistaken.
+[lspeed=0.1]These are Templates.
+[lspeed=0.1]Husks of real Creatures.
+[lspeed=0.1]We do not view Them.
+[lspeed=0.1]Refined.
+[lspeed=0.1]But for our Time.
+[lspeed=0.1]It will Do.
+[lspeed=0.1]Everything will be Designed.
+[lspeed=0.1]In a liking of our Vision.
+[lspeed=0.1]...
+[lspeed=0.1]{your_name}
+[lspeed=0.1]We wish to see Your…
+[lspeed=0.1]Combat Capabilities…
+[lspeed=0.1]Ourselves!
+[lspeed=0.1]We wish to see Your soul to Flicker.
+[lspeed=0.1]{your_name}.
+[lspeed=0.1]We wish to Teach.
+[lspeed=0.1]Would you accept this friendly Brawl?
+- Take the Offer
+	label start_tutorial
+	[lspeed=0.1]Very Well!
+	[lspeed=0.1]Allow Us to set the Scene!
+- Skip the Offer
+	[lspeed=0.1]You are considering a Refusal?
+	[lspeed=0.1]We don’t mean to sound Rude…
+	[lspeed=0.1]But are you Sure?
+	- Yes
+		[lspeed=0.1]Well We Understand!
+	- Take the Offer
+		jump start_tutorial

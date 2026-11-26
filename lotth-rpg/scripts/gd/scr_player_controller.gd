@@ -127,7 +127,8 @@ func _your_turn_on_set_up():
 	menu.switching_buttons()
 	menu.show()
 	menu.current_state = menu.Menu_state.MENU
-	$character_animator.self_modulate = Color.YELLOW
+	if color_it_on_your_turn:
+		$character_animator.self_modulate = Color.YELLOW
 	if !movement_restriction:
 		turn_pos = global_position
 
@@ -135,7 +136,8 @@ func _your_turn_off_set_up():
 	#_camera_off()
 	#player_switch_off()
 	menu.vanish()
-	$character_animator.self_modulate = Color.WHITE
+	if color_it_on_your_turn:
+		$character_animator.self_modulate = Color.WHITE
 		
 func _on_to_the_next_guy():
 	if not len(Initiative.sorted_player) <= player.p_index + 1:

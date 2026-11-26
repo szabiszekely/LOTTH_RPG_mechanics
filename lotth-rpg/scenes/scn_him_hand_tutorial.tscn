@@ -1,0 +1,271 @@
+[gd_scene load_steps=45 format=3 uid="uid://nalnhmex643x"]
+
+[ext_resource type="Shader" uid="uid://cunpnsww68d3n" path="res://scripts/gdshader/Pixel_Shader.gdshader" id="1_22x5j"]
+[ext_resource type="Script" uid="uid://bkgxjyxp2gurg" path="res://scripts/gd/scr_enemy_control.gd" id="1_d7k66"]
+[ext_resource type="Script" uid="uid://bwv0e6mq4w0an" path="res://scripts/resources/Enemy AI/resrc_DummyAI.gd" id="2_c0ipc"]
+[ext_resource type="Texture2D" uid="uid://cspybnmfucf5g" path="res://assets/sprite/Player/spr_Player_Sprite_Sheet.png" id="2_jh26n"]
+[ext_resource type="Script" uid="uid://bio6jtqwn30c7" path="res://scripts/resources/CH/resrc_Basic_stats.gd" id="3_8b6w4"]
+[ext_resource type="Script" uid="uid://gxjjhkmtudgi" path="res://scripts/resources/Decks/resrc_Decks.gd" id="3_eav38"]
+[ext_resource type="Texture2D" uid="uid://bkeeqjwy0n727" path="res://assets/sprite/Simple Enemie/spr_Current_Enemy_indicator.png" id="3_kkewb"]
+[ext_resource type="Texture2D" uid="uid://cjii3gbml0xmg" path="res://assets/sprite/Items/spike.png" id="4_b238i"]
+[ext_resource type="Texture2D" uid="uid://cyy1lqnxket53" path="res://assets/sprite/Simple Enemie/spr_Portrait_Icon_baller.png" id="4_c0ipc"]
+[ext_resource type="Script" uid="uid://d2hyfpaleka42" path="res://addons/ProCam2D/scripts/pcam_target.gd" id="5_jh26n"]
+
+[sub_resource type="Resource" id="Resource_eav38"]
+script = ExtResource("2_c0ipc")
+metadata/_custom_type_script = "uid://bwv0e6mq4w0an"
+
+[sub_resource type="Resource" id="Resource_54upn"]
+script = ExtResource("3_eav38")
+Deck = PackedStringArray("Do Nothing")
+metadata/_custom_type_script = "uid://gxjjhkmtudgi"
+
+[sub_resource type="Resource" id="Resource_3mqgh"]
+script = ExtResource("3_8b6w4")
+Friend_or_Foe = null
+PlayerDeck = SubResource("Resource_54upn")
+metadata/_custom_type_script = "uid://bio6jtqwn30c7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3p7h"]
+resource_local_to_scene = true
+shader = ExtResource("1_22x5j")
+shader_parameter/outline_color = Color(0.42400008, 0.21199998, 0.53, 1)
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_time_scale = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3p7h"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hwc4"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw573"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efkfm"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4ei4"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3mcm"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2e1bx"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ws78"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355qj"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd7w7"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svrdw"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_me1l1"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cihh"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4m7t"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1smar"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(240, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tkht"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(288, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv028"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(336, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfsu2"]
+atlas = ExtResource("2_jh26n")
+region = Rect2(384, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ineu5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3p7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hwc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hw573")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efkfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4ei4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3mcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2e1bx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ws78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd7w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svrdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_me1l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cihh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4m7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1smar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tkht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv028")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfsu2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f33j1"]
+size = Vector2(17.0588, 12.3529)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rx64k"]
+animation = &"KOd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6o0nm"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ed5hn"]
+animation = &"tired"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wggx2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_15u76"]
+advance_mode = 2
+advance_expression = "Bar.ENG_bar.get_current_value() <= 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hiwc3"]
+advance_mode = 2
+advance_expression = "Bar.ENG_bar.get_current_value() > 0
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q737x"]
+advance_mode = 2
+advance_expression = "Bar.HP_bar.get_current_value() > 0
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s0g1m"]
+advance_mode = 2
+advance_expression = "Bar.HP_bar.get_current_value() <= 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_22x5j"]
+states/KOd/node = SubResource("AnimationNodeAnimation_rx64k")
+states/KOd/position = Vector2(471, 178)
+states/idle/node = SubResource("AnimationNodeAnimation_6o0nm")
+states/idle/position = Vector2(379, 62)
+states/tired/node = SubResource("AnimationNodeAnimation_ed5hn")
+states/tired/position = Vector2(324, 165)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wggx2"), "idle", "tired", SubResource("AnimationNodeStateMachineTransition_15u76"), "tired", "idle", SubResource("AnimationNodeStateMachineTransition_hiwc3"), "KOd", "tired", SubResource("AnimationNodeStateMachineTransition_q737x"), "tired", "KOd", SubResource("AnimationNodeStateMachineTransition_s0g1m")]
+graph_offset = Vector2(-81, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_plvx4"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 177.30002
+spread = 180.0
+gravity = Vector3(0, -98, 0)
+
+[node name="Character" type="CharacterBody2D" node_paths=PackedStringArray("cam_target")]
+collision_layer = 4
+script = ExtResource("1_d7k66")
+EnemyAI = SubResource("Resource_eav38")
+cam_target = NodePath("PCamTarget")
+CharacterName = "Him_Hand"
+Fight_stats = SubResource("Resource_3mqgh")
+Turn_portriat = ExtResource("4_c0ipc")
+MaxPlayOutOptions = 1
+
+[node name="character_animator" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_s3p7h")
+position = Vector2(5.8, 11.2355)
+sprite_frames = SubResource("SpriteFrames_ineu5")
+animation = &"idle"
+frame_progress = 0.806926
+speed_scale = 4.0
+offset = Vector2(0, -27.315)
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(1.3, -4.2645)
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_f33j1")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_22x5j")
+advance_expression_base_node = NodePath("..")
+
+[node name="Indicator" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-3, -30)
+texture = ExtResource("3_kkewb")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(4, 0)
+amount = 14
+texture = ExtResource("4_b238i")
+use_fixed_seed = true
+seed = 3623430450
+process_material = SubResource("ParticleProcessMaterial_plvx4")
+
+[node name="PCamTarget" type="Node2D" parent="."]
+script = ExtResource("5_jh26n")
+radius = 150.0
+enabled = false
+priority = 1

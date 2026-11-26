@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogicStyle" load_steps=9 format=3 uid="uid://cyiu75paglm75"]
+
+[ext_resource type="PackedScene" uid="uid://syki6k0e6aac" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_TextBubble/text_bubble_base.tscn" id="1_oxtgq"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_0qgys"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_4antk"]
+[ext_resource type="PackedScene" uid="uid://d2it0xiap3gnt" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Textbubble/text_bubble_layer.tscn" id="4_phq77"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="5_vdemq"]
+
+[sub_resource type="Resource" id="Resource_oxtgq"]
+script = ExtResource("2_0qgys")
+scene = ExtResource("1_oxtgq")
+
+[sub_resource type="Resource" id="Resource_0qgys"]
+script = ExtResource("2_0qgys")
+scene = ExtResource("4_phq77")
+overrides = {
+"behaviour_direction": "Vector2(-1, -1)",
+"name_label_enabled": "false"
+}
+
+[sub_resource type="Resource" id="Resource_4antk"]
+script = ExtResource("2_0qgys")
+scene = ExtResource("3_4antk")
+
+[resource]
+script = ExtResource("5_vdemq")
+name = "Speak_Bubble_enemy"
+layer_list = Array[String](["11", "10"])
+layer_info = {
+"": SubResource("Resource_oxtgq"),
+"10": SubResource("Resource_4antk"),
+"11": SubResource("Resource_0qgys")
+}
+metadata/_latest_layer = "11"

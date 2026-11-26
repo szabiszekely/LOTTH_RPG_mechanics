@@ -9,6 +9,8 @@ func _begining_setup():
 	dialog_main = Dialogic.start("player_text_set_up_timeline")
 	for i in RefrenceNode.Players:
 		dialog_main.register_character(i.Fight_stats.character_speaker,i)
+	for i in RefrenceNode.Enemeies:
+		dialog_main.register_character(i.Fight_stats.character_speaker,i)
 
 
 #and !RefrenceNode.Initiative.action_start

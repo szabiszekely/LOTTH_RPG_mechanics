@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=3 uid="uid://cd4avskiarr2g"]
+[gd_scene load_steps=78 format=3 uid="uid://cd4avskiarr2g"]
 
 [ext_resource type="Texture2D" uid="uid://cmw7am4p4eqpq" path="res://assets/sprite/UI/spr_Player_Soul0160.png" id="1_bqqt6"]
 [ext_resource type="Shader" uid="uid://char67nbtb7mk" path="res://scripts/gdshader/Wave.gdshader" id="1_ekxnf"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://boo53vx34xmi0" path="res://assets/sprite/BG and Tile/bg_main_tittle_color_only.png" id="3_oa1go"]
 [ext_resource type="Material" uid="uid://lpoqdcu5h7ot" path="res://scripts/gdshader/gdshader_pull_you_in.tres" id="4_x2iar"]
 [ext_resource type="Texture2D" uid="uid://drykq7md156n6" path="res://assets/sprite/UI/spr_LOTTH_Tittle_Beta.png" id="6_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://cx07p1p1isr2" path="res://assets/sprite/UI/How_to_move.png" id="10_ok7f1"]
+[ext_resource type="Texture2D" uid="uid://du0rcaaxnukib" path="res://assets/sprite/UI/How_to_cancle.png" id="11_x8v15"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vue75"]
 bg_color = Color(0.02845834, 0.0265, 0.05, 1)
@@ -460,6 +462,14 @@ shader_parameter/color_alpha = 1.0
 [sub_resource type="SystemFont" id="SystemFont_rtw2f"]
 font_names = PackedStringArray("Impact")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skwtg"]
+shader = ExtResource("1_ekxnf")
+shader_parameter/sway_speed = 0.40000001574012
+shader_parameter/sway_strength = 0.0090000004275
+shader_parameter/noise_scale = 5.0
+shader_parameter/time_offset = 0.0
+shader_parameter/color_alpha = 1.0
+
 [node name="Main Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -579,3 +589,15 @@ theme_override_colors/font_shadow_color = Color(0.27999997, 0.32799995, 1, 1)
 theme_override_fonts/normal_font = SubResource("SystemFont_rtw2f")
 theme_override_font_sizes/normal_font_size = 48
 text = "Press SPACE to start"
+
+[node name="HowToMove" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_skwtg")
+position = Vector2(493, 584)
+scale = Vector2(2, 2)
+texture = ExtResource("10_ok7f1")
+
+[node name="HowToCancle" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_skwtg")
+position = Vector2(1197, 595)
+scale = Vector2(2, 2)
+texture = ExtResource("11_x8v15")

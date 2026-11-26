@@ -13,8 +13,10 @@ These include but not limited to:
 const  HIM_FLAG_SAVE_FILE = "user://him_flag.dat"
 
 ## Him Type Flags
-var flag0: int = 0 ## How many times you opened the game
+var flag0: int = 1 ## How many times you opened the game
 var flag1: int = 0 ## Did you finish the speech
+var flag2: int = 0 ## Him remembering that Humans comeback
+var flag3: int = 0 ## Done the Combat Tutorial
 
 ## Player Restorations
 var playerName: String = "Nobody"

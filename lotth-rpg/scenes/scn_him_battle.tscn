@@ -1,0 +1,76 @@
+[gd_scene load_steps=16 format=3 uid="uid://b4rj32aragdlk"]
+
+[ext_resource type="Script" uid="uid://dc0wtsbgxq863" path="res://him_battle.gd" id="1_xf5ok"]
+[ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_a8tpo"]
+[ext_resource type="Resource" uid="uid://po2dcodxxvl3" path="res://Testing_folder/resrc_World_Flags.tres" id="2_x750c"]
+[ext_resource type="PackedScene" uid="uid://b00vxr8wtbm0f" path="res://scenes/mod_turn_handler.tscn" id="3_x750c"]
+[ext_resource type="PackedScene" uid="uid://c8qrfiqq4jg0w" path="res://scenes/mod_dialogic_module.tscn" id="4_6ik0a"]
+[ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="5_tr7xd"]
+[ext_resource type="Script" uid="uid://cg06exgelwcxu" path="res://scripts/gd/scr_enemy_group.gd" id="6_k16ii"]
+[ext_resource type="PackedScene" uid="uid://bokwx0ajkfdcy" path="res://scenes/scn_UI_battle_menu.tscn" id="7_1lr5d"]
+[ext_resource type="PackedScene" uid="uid://ddgs1rv2lcj7l" path="res://scenes/scn_player_soul_tutorial.tscn" id="7_6ik0a"]
+[ext_resource type="Script" uid="uid://gxjjhkmtudgi" path="res://scripts/resources/Decks/resrc_Decks.gd" id="10_k16ii"]
+[ext_resource type="PackedScene" uid="uid://nalnhmex643x" path="res://scenes/scn_him_hand_tutorial.tscn" id="10_tr7xd"]
+[ext_resource type="Script" uid="uid://bio6jtqwn30c7" path="res://scripts/resources/CH/resrc_Basic_stats.gd" id="11_1lr5d"]
+[ext_resource type="Resource" uid="uid://csf1dlo6utnjr" path="res://scripts/resources/Text_Box/Him.dch" id="13_ru6m7"]
+
+[sub_resource type="Resource" id="Resource_rcrq2"]
+script = ExtResource("10_k16ii")
+Deck = PackedStringArray("Do Nothing")
+metadata/_custom_type_script = "uid://gxjjhkmtudgi"
+
+[sub_resource type="Resource" id="Resource_ru6m7"]
+script = ExtResource("11_1lr5d")
+character_speaker = ExtResource("13_ru6m7")
+Friend_or_Foe = null
+PlayerDeck = SubResource("Resource_rcrq2")
+metadata/_custom_type_script = "uid://bio6jtqwn30c7"
+
+[node name="Him Battle" type="Node2D"]
+script = ExtResource("1_xf5ok")
+var_Reset_Remembering = ExtResource("2_x750c")
+which_battle = "HIDE"
+
+[node name="RefrenceCrossRoad" parent="." node_paths=PackedStringArray("MainNode", "TurnHandler", "DialogicControl", "PlayerGroup", "EnemyGroup", "Menu", "Order", "AbiCard", "ActButtonHandler", "BagHandler", "RunHandler", "ProCamera", "UI") instance=ExtResource("2_a8tpo")]
+MainNode = NodePath("..")
+TurnHandler = NodePath("../Turn_Handler")
+DialogicControl = NodePath("../DialogicModule")
+PlayerGroup = NodePath("../NavigationRegion2D/Player_group")
+EnemyGroup = NodePath("../NavigationRegion2D/Enemy_group")
+Menu = NodePath("../UI_battle_menu/Menu")
+Order = NodePath("../UI_battle_menu/Order_counter")
+AbiCard = NodePath("../UI_battle_menu/Ability_Card_choice")
+ActButtonHandler = NodePath("../UI_battle_menu/Action_Panel_choice")
+BagHandler = NodePath("../UI_battle_menu/Bagpack")
+RunHandler = NodePath("../UI_battle_menu/Run_Panel_choice")
+ProCamera = NodePath("../Camera2D")
+UI = NodePath("../UI_battle_menu")
+
+[node name="Turn_Handler" parent="." instance=ExtResource("3_x750c")]
+
+[node name="DialogicModule" parent="." instance=ExtResource("4_6ik0a")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="Player_group" type="Node2D" parent="NavigationRegion2D"]
+script = ExtResource("5_tr7xd")
+
+[node name="Soul" parent="NavigationRegion2D/Player_group" instance=ExtResource("7_6ik0a")]
+position = Vector2(-247, 0)
+
+[node name="Enemy_group" type="Node2D" parent="NavigationRegion2D"]
+script = ExtResource("6_k16ii")
+
+[node name="Character" parent="NavigationRegion2D/Enemy_group" instance=ExtResource("10_tr7xd")]
+position = Vector2(224, 0)
+Fight_stats = SubResource("Resource_ru6m7")
+color_it_on_your_turn = false
+your_turn_particle_and_outline = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.6, 1.6)
+
+[node name="UI_battle_menu" parent="." instance=ExtResource("7_1lr5d")]
+
+[editable path="UI_battle_menu"]
+[editable path="UI_battle_menu/Order_counter"]

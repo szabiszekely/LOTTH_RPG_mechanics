@@ -7,6 +7,7 @@ class_name BattleMain
 @onready var enemy_group: Enemy_group = RefrenceNode.EnemyGroup
 @onready var initiative: new_Initiative = RefrenceNode.InitiativeHandler
 @export var var_Reset_Remembering: Reset_Remembering
+@export_enum("tutorial","battle_1","battle_2","battle_3","stat_baller","HIDE")var which_battle: String = "stat_baller"
 
 func _ready() -> void:
 	#var_Reset_Remembering.shadowLoadFlagsWorld()
@@ -22,6 +23,7 @@ func _ready() -> void:
 	initiative._get_player_and_enemy_spearated()
 	player_group._player_start_choosing()
 	RefrenceNode.DialogicControl._begining_setup()
+	_ready_child()
 	
 
 func _reset():
@@ -40,7 +42,11 @@ func _reset():
 	for i in player_group.player:
 		i.Bar._reset_action_indicator()
 		i.movement_restriction = false
-	RefrenceNode.DialogicControl._start_dialog("stat_baller")
+	if which_battle != "HIDE":
+		RefrenceNode.DialogicControl._start_dialog(which_battle)
+	else:
+		RefrenceNode.DialogicControl._vanish_dialog()
+		
 
 
 
@@ -60,3 +66,5 @@ func _full_reset():
 	for i in player_group.player:
 		i.Bar._reset_action_indicator()
 	
+func _ready_child():
+	pass

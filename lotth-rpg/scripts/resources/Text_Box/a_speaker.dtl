@@ -16,7 +16,7 @@
 [lspeed=0.1]Your [pause=0.2][b]SOUL[/b]!
 [lspeed=0.1]A being consistent of light and energy contained in this world's Bound and Logic!
 [lspeed=0.1]Now… [pause=0.2]speak to Me…
-[lspeed=0.1]How may we call this... Being?
+[lspeed=0.1]How may we call this... You?
 label Your_Name
 [text_input text="Your Name:" var="your_name"]
 {{your_name}}...

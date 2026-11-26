@@ -4,7 +4,7 @@
 
 [resource]
 shader = ExtResource("1_7yb4g")
-shader_parameter/warp = 0.0
+shader_parameter/warp = 0.2330000110675
 shader_parameter/tunnel = 0.0
 shader_parameter/flash = 0.0
 shader_parameter/opacity = 1.0
@@ -22,4 +22,4 @@ shader_parameter/tail_color = Color(0.3, 0.55, 1, 1)
 shader_parameter/core_color = Color(0.35, 0.6, 1, 1)
 shader_parameter/tunnel_color = Color(0.1, 0.3, 0.9, 1)
 shader_parameter/background_color = Color(0.03529412, 0.06666667, 0.101960786, 1)
-shader_parameter/core_strength = 0.0
+shader_parameter/core_strength = 1.0000000475

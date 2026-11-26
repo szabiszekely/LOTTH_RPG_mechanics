@@ -12,7 +12,7 @@ config_version=5
 
 config/name="LOTTH RPG"
 config/tags=PackedStringArray("lotth", "medium_sized_project", "testing", "unfinished")
-run/main_scene="uid://cnj4khiyopq7m"
+run/main_scene="uid://cd4avskiarr2g"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="LOTTH_RPG_Mechanic"
 config/features=PackedStringArray("4.5", "GL Compatibility")
@@ -33,11 +33,15 @@ AlwaysOn="*res://scripts/gd/scr_always_on.gd"
 
 directories/dch_directory={
 "Alex": "res://scripts/resources/Text_Box/Alex.dch",
+"Him": "res://scripts/resources/Text_Box/Him.dch",
 "Huba": "res://scripts/resources/Text_Box/Huba.dch",
 "Levi": "res://scripts/resources/Text_Box/Levi.dch",
-"Myna": "res://scripts/resources/Text_Box/Myna.dch"
+"Myna": "res://scripts/resources/Text_Box/Myna.dch",
+"Player": "res://scripts/resources/Text_Box/Player.dch"
 }
 directories/dtl_directory={
+"a_home_left_welcome": "res://scripts/resources/Text_Box/a_home_left_welcome.dtl",
+"a_reunion": "res://scripts/resources/Text_Box/a_reunion.dtl",
 "a_speaker": "res://scripts/resources/Text_Box/a_speaker.dtl",
 "act_Ball": "res://scripts/resources/Text_Box/act_Ball.dtl",
 "act_Check": "res://scripts/resources/Text_Box/act_Check.dtl",
@@ -55,9 +59,10 @@ layout/style_directory={
 "Boxless_Textbox": "res://scripts/resources/Text_Box/Boxless_Textbox.tres",
 "Normal_Textbox": "res://scripts/resources/Text_Box/Normal_Textbox.tres",
 "Profile_Tectboc": "res://scripts/resources/Text_Box/Profile_Tectboc.tres",
-"Speak_Bubble": "res://scripts/resources/Text_Box/Speak_Bubble.tres"
+"Speak_Bubble": "res://scripts/resources/Text_Box/Speak_Bubble.tres",
+"Speak_Bubble_enemy": "res://scripts/resources/Text_Box/Speak_Bubble_enemy.tres"
 }
-layout/style_list=["res://scripts/resources/Text_Box/Profile_Tectboc.tres", "res://scripts/resources/Text_Box/Normal_Textbox.tres", "res://scripts/resources/Text_Box/Boxless_Textbox.tres", "res://scripts/resources/Text_Box/Speak_Bubble.tres"]
+layout/style_list=["res://scripts/resources/Text_Box/Profile_Tectboc.tres", "res://scripts/resources/Text_Box/Normal_Textbox.tres", "res://scripts/resources/Text_Box/Boxless_Textbox.tres", "res://scripts/resources/Text_Box/Speak_Bubble.tres", "res://scripts/resources/Text_Box/Speak_Bubble_enemy.tres"]
 layout/default_style="res://scripts/resources/Text_Box/Speak_Bubble.tres"
 glossary/default_case_sensitive=true
 variables={
@@ -68,6 +73,8 @@ variables={
 "MAX_EMP": 0,
 "Magic_Defense": 0,
 "name": "",
+"remember": 0,
+"times_visited": 0,
 "your_name": "Nobody"
 }
 extensions_folder="res://addons/dialogic_additions"
@@ -262,3 +269,4 @@ dialogic_default_action={
 
 textures/canvas_textures/default_texture_filter=0
 textures/canvas_textures/default_texture_repeat=1
+environment/defaults/default_clear_color=Color(0.03529412, 0.06666667, 0.101960786, 1)

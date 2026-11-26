@@ -546,6 +546,7 @@ material = SubResource("ShaderMaterial_sn5ec")
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_xeeho")
 animation = &"idle"
+frame = 15
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 libraries = {
@@ -560,7 +561,6 @@ scale = Vector2(1.8, 1.8)
 shape = SubResource("CapsuleShape2D_hiwc3")
 
 [node name="Indicator" type="Sprite2D" parent="."]
-visible = false
 position = Vector2(0, -37)
 texture = ExtResource("7_pdrwc")
 

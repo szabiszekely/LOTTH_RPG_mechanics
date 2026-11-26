@@ -20,7 +20,8 @@ class_name Character_Controller
 @export var Turn_portriat: CompressedTexture2D
 # this is the maximum of option chocie a character can have
 @export var MaxPlayOutOptions: int = 2
-
+@export var color_it_on_your_turn: bool = true
+@export var your_turn_particle_and_outline: bool = true
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 
 # this 2 is for KO and for dead states
