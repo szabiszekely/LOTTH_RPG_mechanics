@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://chai7qifs70d2"]
+
+[ext_resource type="PackedScene" uid="uid://blvji106ulh0d" path="res://scenes/con_bag_panel_choice.tscn" id="1_mo5p2"]
+[ext_resource type="Script" uid="uid://m128eupdm7v1" path="res://scripts/gd/con_bagpack_panel_choice.gd" id="1_uqcgx"]
+[ext_resource type="Texture2D" uid="uid://rqese0ovegsx" path="res://assets/sprite/Items/apple.png" id="2_uqcgx"]
+
+[node name="bagpack_panel_choice" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uqcgx")
+
+[node name="ItemDescription" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 385.0
+offset_right = 1155.0
+offset_bottom = 485.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ItemDescription"]
+layout_mode = 2
+
+[node name="ItemImageBox" type="TextureRect" parent="ItemDescription/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_uqcgx")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemDescription/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemName" type="Label" parent="ItemDescription/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Apple"
+
+[node name="ItemDescription" type="RichTextLabel" parent="ItemDescription/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.79
+text = "Rich text history of this fucking apple. Yeah I said it folks, it is a curse word What are you gonna do about it? Write an essay about how I love this app-"
+scroll_active = false
+
+[node name="Bagpack" parent="." instance=ExtResource("1_mo5p2")]
+layout_mode = 0
+anchors_preset = 0
+
+[editable path="Bagpack"]

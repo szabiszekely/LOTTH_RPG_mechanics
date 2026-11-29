@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cfnaj12a06bki" path="res://scenes/con_action_panel_choice.tscn" id="1_ypt22"]
 [ext_resource type="PackedScene" uid="uid://drsb61u4ojdtf" path="res://scenes/con_run_panel_choice.tscn" id="2_82t3g"]
 [ext_resource type="StyleBox" uid="uid://b6k6fhduqhal3" path="res://scripts/resources/simple_menu_theme.tres" id="3_4xss1"]
+[ext_resource type="PackedScene" uid="uid://chai7qifs70d2" path="res://scenes/con_bagpack_panel_choice.tscn" id="4_3toum"]
 [ext_resource type="PackedScene" uid="uid://cik4k3fvdqebn" path="res://scenes/con_order_counter_indicator.tscn" id="5_180k0"]
 [ext_resource type="Script" uid="uid://d4cud4cptiy11" path="res://scripts/gd/con_shared_menu_button.gd" id="5_fday4"]
-[ext_resource type="PackedScene" uid="uid://blvji106ulh0d" path="res://scenes/con_bag_panel_choice.tscn" id="10_4fxo3"]
 [ext_resource type="PackedScene" uid="uid://cjwahpm5wkav5" path="res://scenes/con_ability_card_choice.tscn" id="11_jdhws"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dry1"]
@@ -211,6 +211,36 @@ text = "Break"
 script = ExtResource("5_fday4")
 setting_position = 677.0
 
+[node name="bagpack_panel_choice" parent="." instance=ExtResource("4_3toum")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 490.0
+offset_top = 842.99994
+offset_right = 1373.0
+offset_bottom = 941.99994
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.97, 0.97)
+
+[node name="ItemDescription" parent="bagpack_panel_choice" index="0"]
+offset_left = 1.9073486e-06
+offset_top = 252.57736
+offset_right = 681.0
+offset_bottom = 352.57736
+
+[node name="Bagpack" parent="bagpack_panel_choice" index="1"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 681.0
+offset_bottom = 355.0
+grow_horizontal = 1
+grow_vertical = 1
+
 [node name="Action_Panel_choice" parent="." instance=ExtResource("1_ypt22")]
 z_index = -1
 anchors_preset = 7
@@ -232,15 +262,6 @@ offset_top = -68.0
 offset_right = 26.0
 offset_bottom = -68.0
 scale = Vector2(0.95, 0.95)
-mouse_filter = 2
-
-[node name="Bagpack" parent="." instance=ExtResource("10_4fxo3")]
-z_index = -1
-offset_left = -330.0
-offset_top = 3.0
-offset_right = 351.0
-offset_bottom = 358.0
-scale = Vector2(0.97, 0.97)
 mouse_filter = 2
 
 [node name="Run_Panel_choice" parent="." instance=ExtResource("2_82t3g")]
@@ -317,4 +338,6 @@ alignment = 1
 [connection signal="focus_exited" from="Menu/MarginContainer/HBoxContainer/Run" to="Menu/MarginContainer/HBoxContainer/Run" method="_on_focus_exited"]
 [connection signal="pressed" from="Menu/MarginContainer/HBoxContainer/Run" to="Menu" method="_on_run_pressed"]
 
+[editable path="bagpack_panel_choice"]
+[editable path="bagpack_panel_choice/Bagpack"]
 [editable path="Order_counter"]

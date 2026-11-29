@@ -260,7 +260,7 @@ Menu = NodePath("../UI_battle_menu/Menu")
 Order = NodePath("../UI_battle_menu/Order_counter")
 AbiCard = NodePath("../UI_battle_menu/Ability_Card_choice")
 ActButtonHandler = NodePath("../UI_battle_menu/Action_Panel_choice")
-BagHandler = NodePath("../UI_battle_menu/Bagpack")
+BagHandler = NodePath("../UI_battle_menu/bagpack_panel_choice/Bagpack")
 RunHandler = NodePath("../UI_battle_menu/Run_Panel_choice")
 ProCamera = NodePath("../Camera2D")
 UI = NodePath("../UI_battle_menu")
@@ -291,7 +291,7 @@ script = ExtResource("6_oxvkq")
 
 [node name="Player" parent="NavigationRegion2D/player_group" instance=ExtResource("7_wnwgh")]
 position = Vector2(-204, -1)
-CharacterName = "Myna"
+CharacterName = "Alex"
 Fight_stats = SubResource("Resource_wnwgh")
 MaxPlayOutOptions = 1
 
@@ -390,4 +390,6 @@ texture = ExtResource("22_byh47")
 
 [editable path="Turn_Handler"]
 [editable path="UI_battle_menu"]
+[editable path="UI_battle_menu/bagpack_panel_choice"]
+[editable path="UI_battle_menu/bagpack_panel_choice/Bagpack"]
 [editable path="UI_battle_menu/Order_counter"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://f3en8475evh1"
+path="res://.godot/imported/LOTTH battle starts.mp3-aaf86064326c4f2025557ac970edb707.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/LOTTH battle starts.mp3"
+dest_files=["res://.godot/imported/LOTTH battle starts.mp3-aaf86064326c4f2025557ac970edb707.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
