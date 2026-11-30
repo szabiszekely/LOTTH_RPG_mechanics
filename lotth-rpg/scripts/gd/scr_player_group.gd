@@ -107,4 +107,5 @@ func call_menu_appear():
 	menu.current_state = menu.Menu_state.MENU
 
 func _get_me_some_of_that_gd_children_player():
+	print(1)
 	player = get_children()

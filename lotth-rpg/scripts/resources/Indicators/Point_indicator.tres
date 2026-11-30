@@ -6,4 +6,3 @@
 [resource]
 script = ExtResource("1_3a1n8")
 texture = ExtResource("2_vsb1t")
-range = 15

@@ -40,100 +40,182 @@ class_name BallerAI
 # Baller has no items
 
 # This is the ballers AI logic
+var personality = { #for now, every trait has more effect, the smaller the value(easy fix, too lazy fu)
+	"aggro" = 1,
+	"bravery" = 1,
+}
+
 @warning_ignore("unused_parameter")
-func _EnemyAI(deck):
+func _EnemyAI(deck): ##not yet designed well for battles with multiple players/enemies
+	
+	var actions = {
+		"attack": 0,
+		"heal": 0,
+		"run": 0
+	}
+	
+	
+	var pStats = {
+		"mHP": 1,
+		"HP": 1,
+		"DMG": 1
+	}
+	
+	var eStats = {
+		"mHP": 1,
+		"HP": 1,
+		"DMG": 1
+	}
+	var canHeal = true #can the enemy heal?
+	
+	#the whole group is treated as one Unit: suboptimal solution. has to work for now
+	for i in initiative.sorted_player: #collect every player stats
+		pStats.mHP += i.Fight_stats.MAX_HP
+		pStats.HP += i.Fight_stats.HP
+		pStats.DMG += i.Fight_stats.Base_Phisical_Attack
+	
+	for i in initiative.sorted_enemies:
+		eStats.mHP += i.Fight_stats.MAX_HP
+		eStats.HP += i.Fight_stats.HP
+		eStats.DMG += i.Fight_stats.Base_Phisical_Attack
+	
+	if eStats.HP >= eStats.mHP: #If enemy 1s turn, and enemy 2 is low, enemy 1 might heal himself: fix later
+		actions.heal = compare(pStats.HP, eStats.HP, personality.bravery)
+		
+		actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro)
+	
+	else: #is the enemy is not on full HP he decides how important is healing/attacking
+		actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro * 2)
+		
+		actions.heal = compare(pStats.HP, eStats.HP, personality.bravery)
+	
+	actions.attack = (actions.attack + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3 #the less hits needed, to beat the enemy, the less the enemy attacks
+	actions.heal = (actions.heal + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3
+	
+	if !canHeal:
+		actions.run = actions.heal #maybe change it, so fleeing is a rare event? idk
+	
+	print(actions)
+	print(weightedPick(actions))
+	
+	
+
+func weightedPick(lootTable: Dictionary):
 	randomize()
-	# I gather data on a varity stuff (like lowest player, strongest player, weakest enemy, closest player, ect)
-	_data_analysis()
-	# I set up everything else to default position 
-	before_enemy_turn = []
-	before_enemy_turn_player = []
-	player_actions = []
-	# this 3 is for to sort out the player and the enemeies from eachother
-	_sort_before_self(enemy_it_self)
-	_same_type_enemy(enemy_it_self)
-	_get_actions_player(enemy_it_self)
-	# I give every card a score which help the AI decide which card to use
-	_attack_card_scoring()
-	# ENG restoring area
-	# if the AI is low on ENG then it starts to roll for heals
-	# the lower it is, the higher the chance of heal
-	if  energy_restore_bottomline <= enemy_current_ENG and enemy_current_ENG <= energy_restore_upperline: # roll to heal
-		var random_chance = randf_range(0,1)
-		if energy_healing_percentage <= random_chance:
-			enemy_group.all_e_action.push_back(["atk",1,enemy_it_self,enemy_it_self,Defense_deck[0]])
-			increase_failed_heal_percentage = 0
-			break_gambit = true
-		else:
-			increase_failed_heal_percentage += failiure_increase_number
-			pass
-	# how ever if the enemy is on the bottomline then it will heal reguardless of any optimal chances
-	elif energy_restore_bottomline > enemy_current_ENG: # garandteed heal
-		enemy_group.all_e_action.push_back(["atk",1,enemy_it_self,enemy_it_self,Defense_deck[0]])
-		break_gambit = true
-		
-	# there is this gambit if the enemy already choosen lets say... heal then don't override it with attack
-	# cause that is stupid
-	if !break_gambit:
-		# AI determending if it wants to atk or act
-		# Ability usage
-		var agro_check: bool = false
-		if before_enemy_turn_player != [] and player_actions != []:
-			var temp_array = PlayerAgro.values()
-			for i in temp_array:
-				if i != 0:
-					agro_check = true
-					break
-			
-			if !agro_check:
-				temp_array = PlayerKind.values()
-				if temp_array.max() == 0:
-					agro_check = [true,false].pick_random()
-		
-		
-		#later add to they are close to us or not
-		#player agro
-		highest_value = _find_the_highest_value(PlayerAgro)
-		for i in PlayerAgro:
-			var value = PlayerAgro[i]
-			if value == highest_value:
-				target = i
-				break
-				
-		if can_move:
-			can_move = false
-			match enemy_it_self.Fight_stats.Attack_Type:
-				0: # Melee
-					pass
-				1: # Range
-					#var map = get_world_2d().navigation_map
-					#var p = NavigationServer2D.map_get_closest_point(map,get_global_mouse_position())
-					#nav_agent.target_position = p
-					#print((enemy_it_self.global_position - target.global_position).length())
-					pass
-					#move_toward(enemy_it_self.global_position)
-				2: # Mage
-					pass 
+	var weightSum = 0.0
+	
+	for i in lootTable:
+		weightSum += lootTable[i]
+	
+	var rn = weightSum - randf_range(0.0, weightSum)
+	weightSum = 0.0
+	
+	for i in lootTable:
+		weightSum += lootTable[i]
+		if weightSum >= rn:
+			return i
+	
+	pass
 
-		# Kindness route (aka choose random act)
-		if !agro_check:
-			lowest_value = _find_the_lowest_value(AbilityScore)
-			for i in AbilityScore:
-				var value = AbilityScore[i]
-				if value == lowest_value:
-					enemy_group.all_e_action.push_back(["atk",0,enemy_it_self,target,i])
-					break
+func compare(value1: float, value2: float, pTrait: float) -> float: ##returns an adventage as a value between 1 & -1. value1 is the perspective value2 is compared to(if value2 is higher then value1, returns  < 0)
+	
+	var result : float = (value1-value2) * pTrait * 0.01
+	result = ((result**2)/(result**2+1)) * abs(result)
+	
+	return result
 
-			#enemy_group.all_e_action.push_back(["act",0,enemy_it_self,enemy_it_self,"Talk",act_panel_choice])
-			
-		# Angy ( then attack >:) )
-		else:
-			#enemy_group.all_e_action.push_back(["act",0,enemy_it_self,enemy_it_self,"Talk",act_panel_choice])
-			
-			highest_value = _find_the_highest_value(AbilityScore)
-			for i in AbilityScore:
-				var value = AbilityScore[i]
-				if value == highest_value:
-					enemy_group.all_e_action.push_back(["atk",0,enemy_it_self,target,i])
-					break
-		
+	#randomize()
+	## I gather data on a varity stuff (like lowest player, strongest player, weakest enemy, closest player, ect)
+	#_data_analysis()
+	## I set up everything else to default position 
+	#before_enemy_turn = []
+	#before_enemy_turn_player = []
+	#player_actions = []
+	## this 3 is for to sort out the player and the enemeies from eachother
+	#_sort_before_self(enemy_it_self)
+	#_same_type_enemy(enemy_it_self)
+	#_get_actions_player(enemy_it_self)
+	## I give every card a score which help the AI decide which card to use
+	#_attack_card_scoring()
+	## ENG restoring area
+	## if the AI is low on ENG then it starts to roll for heals
+	## the lower it is, the higher the chance of heal
+	#if  energy_restore_bottomline <= enemy_current_ENG and enemy_current_ENG <= energy_restore_upperline: # roll to heal
+		#var random_chance = randf_range(0,1)
+		#if energy_healing_percentage <= random_chance:
+			#enemy_group.all_e_action.push_back(["atk",1,enemy_it_self,enemy_it_self,Defense_deck[0]])
+			#increase_failed_heal_percentage = 0
+			#break_gambit = true
+		#else:
+			#increase_failed_heal_percentage += failiure_increase_number
+			#pass
+	## how ever if the enemy is on the bottomline then it will heal reguardless of any optimal chances
+	#elif energy_restore_bottomline > enemy_current_ENG: # garandteed heal
+		#enemy_group.all_e_action.push_back(["atk",1,enemy_it_self,enemy_it_self,Defense_deck[0]])
+		#break_gambit = true
+		#
+	## there is this gambit if the enemy already choosen lets say... heal then don't override it with attack
+	## cause that is stupid
+	#if !break_gambit:
+		## AI determending if it wants to atk or act
+		## Ability usage
+		#var agro_check: bool = false
+		#if before_enemy_turn_player != [] and player_actions != []:
+			#var temp_array = PlayerAgro.values()
+			#for i in temp_array:
+				#if i != 0:
+					#agro_check = true
+					#break
+			#
+			#if !agro_check:
+				#temp_array = PlayerKind.values()
+				#if temp_array.max() == 0:
+					#agro_check = [true,false].pick_random()
+		#
+		#
+		##later add to they are close to us or not
+		##player agro
+		#highest_value = _find_the_highest_value(PlayerAgro)
+		#for i in PlayerAgro:
+			#var value = PlayerAgro[i]
+			#if value == highest_value:
+				#target = i
+				#break
+				#
+		#if can_move:
+			#can_move = false
+			#match enemy_it_self.Fight_stats.Attack_Type:
+				#0: # Melee
+					#pass
+				#1: # Range
+					##var map = get_world_2d().navigation_map
+					##var p = NavigationServer2D.map_get_closest_point(map,get_global_mouse_position())
+					##nav_agent.target_position = p
+					##print((enemy_it_self.global_position - target.global_position).length())
+					#pass
+					##move_toward(enemy_it_self.global_position)
+				#2: # Mage
+					#pass 
+#
+		## Kindness route (aka choose random act)
+		#if !agro_check:
+			#lowest_value = _find_the_lowest_value(AbilityScore)
+			#for i in AbilityScore:
+				#var value = AbilityScore[i]
+				#if value == lowest_value:
+					#enemy_group.all_e_action.push_back(["atk",0,enemy_it_self,target,i])
+					#break
+#
+			##enemy_group.all_e_action.push_back(["act",0,enemy_it_self,enemy_it_self,"Talk",act_panel_choice])
+			#
+		## Angy ( then attack >:) )
+		#else:
+			##enemy_group.all_e_action.push_back(["act",0,enemy_it_self,enemy_it_self,"Talk",act_panel_choice])
+			#
+			#highest_value = _find_the_highest_value(AbilityScore)
+			#for i in AbilityScore:
+				#var value = AbilityScore[i]
+				#if value == highest_value:
+					#enemy_group.all_e_action.push_back(["atk",0,enemy_it_self,target,i])
+					#break
+		#

@@ -72,6 +72,7 @@ func _ready() -> void:
 	
 func abi_appear():
 	# when we appear the menu we sign the characters deck to this
+	print(initiative.sorted_player)
 	deck = initiative.sorted_player[player.p_index].Fight_stats.PlayerDeck.Deck
 	# when this get called we will first:
 	# show only the number of buttons, as much card names we have in our deck (more over info over there) 
