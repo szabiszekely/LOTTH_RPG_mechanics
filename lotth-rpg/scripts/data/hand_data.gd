@@ -60,6 +60,10 @@ func get_item_id(ID = 0)->int:
 	
 func get_item_data(ID = 0):
 	return content["Items"][ID]
+	
+func get_item_description(ID = 0):
+	return content["Items"][ID]["Description"]
+
 
 func get_item_dmg(Name: String)->int:
 	for i in content["Items"]:

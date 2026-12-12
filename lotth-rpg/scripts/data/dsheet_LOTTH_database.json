@@ -16,7 +16,7 @@
   "BM_Attack": 0,
   "Speed": 0,
   "Number_Of_turn": 0,
-  "Description": "Beef jerky or maybe I jerked my beef? Restores 4 ENG"
+  "Description": "Beef or Turnkey. Restores 4 ENG"
  },
  {
   "Id": 1,
@@ -34,7 +34,7 @@
   "BM_Attack": 0,
   "Speed": 0,
   "Number_Of_turn": 0,
-  "Description": "Sharp and it looks ass"
+  "Description": "Throwable Knife. Deals 3 Phisical Damage"
  },
  {
   "Id": 2,
@@ -52,7 +52,7 @@
   "BM_Attack": 0,
   "Speed": 0,
   "Number_Of_turn": 0,
-  "Description": "Looks like a can of coke but for your tounge "
+  "Description": "Looks like a can of coke but for your tounge. Deals 2 True Damage."
  },
  {
   "Id": 3,
@@ -124,7 +124,7 @@
   "BM_Attack": 0,
   "Speed": 0,
   "Number_Of_turn": 0,
-  "Description": "Fur from a dog. It smells weird. For some reason... It's wet?"
+  "Description": "Fur from a dog. It smells weird. For some reason... It's wet? Increases EMP by 1."
  }
 ],
 "Actions":[

@@ -388,6 +388,8 @@ position = Vector2(-9, -253)
 scale = Vector2(2, 2)
 texture = ExtResource("22_byh47")
 
+[connection signal="item_selected" from="UI_battle_menu/bagpack_panel_choice/Bagpack/test/Inventory" to="UI_battle_menu/bagpack_panel_choice/Bagpack" method="_on_inventory_item_selected"]
+
 [editable path="Turn_Handler"]
 [editable path="UI_battle_menu"]
 [editable path="UI_battle_menu/bagpack_panel_choice"]

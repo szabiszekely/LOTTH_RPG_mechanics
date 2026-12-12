@@ -82,6 +82,5 @@ text = "Save Items!
 
 [connection signal="gui_input" from="test/Inventory" to="." method="_on_item_list_gui_input"]
 [connection signal="item_activated" from="test/Inventory" to="." method="_on_item_list_item_activated"]
-[connection signal="item_selected" from="test/Inventory" to="." method="_on_item_list_item_selected"]
 [connection signal="pressed" from="CanvasLayer/AddButton" to="." method="_on_add_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/SaveButton" to="." method="_on_save_button_pressed"]

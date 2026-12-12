@@ -7,7 +7,9 @@ class_name Bagpack_controls
 @onready var no_items: Label = $test/Label
 @onready var menu_system = RefrenceNode.Menu
 @onready var item_handler = RefrenceNode.ItemHandler
-@onready var marker_2d: Marker2D = $"../Menu/MarginContainer/HBoxContainer/Bagpack/Marker2D"
+
+@onready var bagpack_panel_choice: Control = $".."
+@onready var item_description: PanelContainer = $"../ItemDescription"
 
 const CON_FLYING_WARNING = preload("uid://c6xusk3c2kydl")
 var deleting_item_index: int = 0
@@ -36,13 +38,13 @@ func bag_appear():
 			var scrollbar = inventory.get_v_scroll_bar()
 			scrollbar.value = 0
 			item_count_check()
-			
-			var tweens = get_tree().create_tween()
-			tweens.tween_property(self,"position",Vector2(self.position.x,519),0.3).set_trans(Tween.TRANS_QUAD)
+
+			bagpack_panel_choice.bag_appear()
+			_on_inventory_item_selected(0)
 			break
 		elif i == len(item_list)-1:
 			var instaance = CON_FLYING_WARNING.instantiate()
-			instaance.position = marker_2d.position
+			#instaance.position = marker_2d.position
 			RefrenceNode.MainNode.add_child(instaance)
 			RefrenceNode.Menu.menu_index = 3
 			RefrenceNode.Menu.vanish()
@@ -58,9 +60,7 @@ func bag_appear():
 # Bag disappear
 func bag_disappear():
 	inventory.release_focus()
-	var tweens = get_tree().create_tween()
-	tweens.tween_property(self,"position",Vector2(self.position.x,843),0.3).set_trans(Tween.TRANS_QUAD)
-	await tweens.finished
+	bagpack_panel_choice.bag_disappear()
 
 # when you press an item you add it to the quee
 func _on_item_list_item_activated(index: int) -> void:
@@ -109,7 +109,7 @@ func _on_save_button_pressed() -> void:
 func _add_random_items():
 	var random_item
 	for place in 27:
-		random_item = randi() % 6
+		random_item = randi() % 7
 		var uuid = _create_random_uuid()
 		if not inventory.item_count >= 27:
 			inventory.add_slot(random_item)
@@ -148,3 +148,11 @@ func _is_uuid_exist(uuid):
 			if i[1] == uuid:
 				return true
 		return false
+
+
+func _on_inventory_item_selected(index: int) -> void:
+	var item_selected = int(item_list[index][0])
+	var get_texture = "res://assets/sprite/Items/" + Data.get_texture_name(item_selected)
+	item_description.item_image_box.texture = load(get_texture)
+	item_description.item_name.text = Data.get_item_name(item_selected).replace("_"," ")
+	item_description.item_description.text = Data.get_item_description(item_selected)

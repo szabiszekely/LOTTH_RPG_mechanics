@@ -212,6 +212,7 @@ script = ExtResource("5_fday4")
 setting_position = 677.0
 
 [node name="bagpack_panel_choice" parent="." instance=ExtResource("4_3toum")]
+z_index = -1
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -224,22 +225,8 @@ grow_vertical = 1
 scale = Vector2(0.97, 0.97)
 
 [node name="ItemDescription" parent="bagpack_panel_choice" index="0"]
-offset_left = 1.9073486e-06
 offset_top = 252.57736
-offset_right = 681.0
 offset_bottom = 352.57736
-
-[node name="Bagpack" parent="bagpack_panel_choice" index="1"]
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 681.0
-offset_bottom = 355.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="Action_Panel_choice" parent="." instance=ExtResource("1_ypt22")]
 z_index = -1

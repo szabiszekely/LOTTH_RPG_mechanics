@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://cko0c7cduel1u"]
+
+[ext_resource type="Script" uid="uid://6oryrh0whfsx" path="res://scripts/gd/basic_battle_scene_setup.gd" id="1_dpnys"]
+[ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_ii828"]
+[ext_resource type="PackedScene" uid="uid://b00vxr8wtbm0f" path="res://scenes/mod_turn_handler.tscn" id="3_1rc7q"]
+[ext_resource type="PackedScene" uid="uid://c8qrfiqq4jg0w" path="res://scenes/mod_dialogic_module.tscn" id="4_rw24x"]
+[ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="5_m25f6"]
+[ext_resource type="Script" uid="uid://cg06exgelwcxu" path="res://scripts/gd/scr_enemy_group.gd" id="6_in11f"]
+[ext_resource type="PackedScene" uid="uid://bokwx0ajkfdcy" path="res://scenes/scn_UI_battle_menu.tscn" id="7_arxeo"]
+
+[node name="Basic_battle_scene_setup" type="Node2D"]
+script = ExtResource("1_dpnys")
+
+[node name="RefrenceCrossRoad" parent="." node_paths=PackedStringArray("MainNode", "TurnHandler", "DialogicControl", "PlayerGroup", "EnemyGroup", "Menu", "Order", "AbiCard", "ActButtonHandler", "BagHandler", "RunHandler", "ProCamera", "UI") instance=ExtResource("2_ii828")]
+MainNode = NodePath("..")
+TurnHandler = NodePath("../Turn_Handler")
+DialogicControl = NodePath("../DialogicModule")
+PlayerGroup = NodePath("../NavigationRegion2D/Player_Group")
+EnemyGroup = NodePath("../NavigationRegion2D/Enemy_Group")
+Menu = NodePath("../UI_battle_menu/Menu")
+Order = NodePath("../UI_battle_menu/Order_counter")
+AbiCard = NodePath("../UI_battle_menu/Ability_Card_choice")
+ActButtonHandler = NodePath("../UI_battle_menu/Action_Panel_choice")
+BagHandler = NodePath("../UI_battle_menu/bagpack_panel_choice/Bagpack")
+RunHandler = NodePath("../UI_battle_menu/Run_Panel_choice")
+ProCamera = NodePath("../Camera2D")
+UI = NodePath("../UI_battle_menu")
+
+[node name="Turn_Handler" parent="." instance=ExtResource("3_1rc7q")]
+
+[node name="DialogicModule" parent="." instance=ExtResource("4_rw24x")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="Player_Group" type="Node2D" parent="NavigationRegion2D"]
+script = ExtResource("5_m25f6")
+
+[node name="Enemy_Group" type="Node2D" parent="NavigationRegion2D"]
+script = ExtResource("6_in11f")
+
+[node name="UI_battle_menu" parent="." instance=ExtResource("7_arxeo")]
+
+[editable path="UI_battle_menu"]
+[editable path="UI_battle_menu/bagpack_panel_choice"]
+[editable path="UI_battle_menu/bagpack_panel_choice/Bagpack"]
+[editable path="UI_battle_menu/Order_counter"]

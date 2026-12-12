@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://chai7qifs70d2"]
+[gd_scene load_steps=5 format=3 uid="uid://chai7qifs70d2"]
 
 [ext_resource type="PackedScene" uid="uid://blvji106ulh0d" path="res://scenes/con_bag_panel_choice.tscn" id="1_mo5p2"]
 [ext_resource type="Script" uid="uid://m128eupdm7v1" path="res://scripts/gd/con_bagpack_panel_choice.gd" id="1_uqcgx"]
+[ext_resource type="Script" uid="uid://bgy3g0kxtfx7q" path="res://scripts/gd/scr_item_description.gd" id="2_mptvn"]
 [ext_resource type="Texture2D" uid="uid://rqese0ovegsx" path="res://assets/sprite/Items/apple.png" id="2_uqcgx"]
 
 [node name="bagpack_panel_choice" type="Control"]
@@ -15,10 +16,9 @@ script = ExtResource("1_uqcgx")
 
 [node name="ItemDescription" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_left = 474.0
-offset_top = 385.0
-offset_right = 1155.0
-offset_bottom = 485.0
+offset_right = 681.0
+offset_bottom = 100.0
+script = ExtResource("2_mptvn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ItemDescription"]
 layout_mode = 2
@@ -46,5 +46,17 @@ scroll_active = false
 [node name="Bagpack" parent="." instance=ExtResource("1_mo5p2")]
 layout_mode = 0
 anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 681.0
+offset_bottom = 355.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="item_selected" from="Bagpack/test/Inventory" to="Bagpack" method="_on_inventory_item_selected"]
 
 [editable path="Bagpack"]
