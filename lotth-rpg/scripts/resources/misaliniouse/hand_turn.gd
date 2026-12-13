@@ -95,6 +95,7 @@ func _actions(stack):
 			enemy_group._get_me_some_of_that_gd_children_enemy()
 			player_group._get_me_some_of_that_gd_children_player()
 	#-------------------------------------------
+		#["atk",0,enemy_it_self,target,i,Data.get_card_stats_exists(i),Data.get_card_turn_timer(i)]
 		match i[0]:
 			"movement":
 				movement._Movement_Turn(i)

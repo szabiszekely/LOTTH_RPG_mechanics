@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://drn5oq2a4hcit"]
+
+[ext_resource type="Script" uid="uid://de1w1uj2443ei" path="res://Testing_folder/test_audio.gd" id="1_nwfwv"]
+[ext_resource type="PackedScene" uid="uid://dbcc2rhtnxow3" path="res://scenes/mod_audio_module.tscn" id="2_1d031"]
+
+[node name="test_audio" type="Node2D"]
+script = ExtResource("1_nwfwv")
+
+[node name="AudioModule" parent="." instance=ExtResource("2_1d031")]

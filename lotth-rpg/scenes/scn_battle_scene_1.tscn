@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://cnj4khiyopq7m"]
+[gd_scene load_steps=43 format=4 uid="uid://cnj4khiyopq7m"]
 
 [ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_byh47"]
 [ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_iowgj"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ceoxffac0ib6m" path="res://scripts/gd/hand_run_turn.gd" id="5_irkjr"]
 [ext_resource type="Script" uid="uid://dvbmpv5vnbn2t" path="res://scripts/gd/UNUSED_navigation_region_2d.gd" id="5_mh5d7"]
 [ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="6_oxvkq"]
+[ext_resource type="PackedScene" uid="uid://dbcc2rhtnxow3" path="res://scenes/mod_audio_module.tscn" id="7_sa2bn"]
 [ext_resource type="PackedScene" uid="uid://l5f740mb43yc" path="res://scenes/scn_Player_1.tscn" id="7_wnwgh"]
 [ext_resource type="Resource" uid="uid://crwr284rccjgq" path="res://scripts/resources/Decks/Lil_guy_deck.tres" id="8_sa2bn"]
 [ext_resource type="Resource" uid="uid://bv1ssilnspy62" path="res://scripts/resources/Text_Box/Alex.dch" id="9_maoo0"]
@@ -272,6 +273,8 @@ script = ExtResource("5_irkjr")
 
 [node name="DialogicModule" parent="." instance=ExtResource("3_iowgj")]
 
+[node name="AudioModule" parent="." instance=ExtResource("7_sa2bn")]
+
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 visible = false
 position = Vector2(0, 31)
@@ -387,8 +390,6 @@ scale = Vector2(0.865, 0.865)
 position = Vector2(-9, -253)
 scale = Vector2(2, 2)
 texture = ExtResource("22_byh47")
-
-[connection signal="item_selected" from="UI_battle_menu/bagpack_panel_choice/Bagpack/test/Inventory" to="UI_battle_menu/bagpack_panel_choice/Bagpack" method="_on_inventory_item_selected"]
 
 [editable path="Turn_Handler"]
 [editable path="UI_battle_menu"]
