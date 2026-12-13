@@ -1,10 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://lefcxfibngga"]
+[gd_scene load_steps=19 format=3 uid="uid://lefcxfibngga"]
 
-[ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_yjw73"]
-[ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_yjw73"]
-[ext_resource type="PackedScene" uid="uid://b00vxr8wtbm0f" path="res://scenes/mod_turn_handler.tscn" id="3_q1dkk"]
+[ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_n0gpu"]
+[ext_resource type="PackedScene" uid="uid://b00vxr8wtbm0f" path="res://scenes/mod_turn_handler.tscn" id="2_yjw73"]
+[ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="3_q1dkk"]
 [ext_resource type="PackedScene" uid="uid://c8qrfiqq4jg0w" path="res://scenes/mod_dialogic_module.tscn" id="4_xu4ym"]
-[ext_resource type="Script" uid="uid://ceoxffac0ib6m" path="res://scripts/gd/hand_run_turn.gd" id="4_yjw73"]
 [ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="5_cvsfk"]
 [ext_resource type="PackedScene" uid="uid://l5f740mb43yc" path="res://scenes/scn_Player_1.tscn" id="6_qawmk"]
 [ext_resource type="Resource" uid="uid://crwr284rccjgq" path="res://scripts/resources/Decks/Lil_guy_deck.tres" id="7_6shno"]
@@ -15,7 +14,7 @@
 [ext_resource type="Resource" uid="uid://b5rud4uqx1g0a" path="res://scripts/resources/Decks/Baller_deck.tres" id="12_673cw"]
 [ext_resource type="PackedScene" uid="uid://bokwx0ajkfdcy" path="res://scenes/scn_UI_battle_menu.tscn" id="13_7lty3"]
 
-[sub_resource type="Resource" id="Resource_slkta"]
+[sub_resource type="Resource" id="Resource_crv2h"]
 resource_local_to_scene = true
 script = ExtResource("8_v1egt")
 name = "Lil Goofy Guy again"
@@ -35,7 +34,7 @@ Base_Magical_Attack = 1
 Speed = 2
 range_in_cm = 15.0
 
-[sub_resource type="Resource" id="Resource_0018x"]
+[sub_resource type="Resource" id="Resource_tgo71"]
 resource_local_to_scene = true
 script = ExtResource("11_yqmhn")
 angy_personality_bonus = 3
@@ -45,7 +44,7 @@ personality_aggresion = 3
 energy_healing_percentage = 1.0
 metadata/_custom_type_script = "uid://cx5ba8cqethcy"
 
-[sub_resource type="Resource" id="Resource_7tvt8"]
+[sub_resource type="Resource" id="Resource_5rel8"]
 resource_local_to_scene = true
 script = ExtResource("8_v1egt")
 name = "Baller"
@@ -63,16 +62,45 @@ MAX_EMP = 4
 Base_Phisical_Attack = 2
 Speed = 1
 
-[node name="AI_test" type="Node2D"]
-script = ExtResource("1_yjw73")
-metadata/_custom_type_script = "uid://d0xrtsg3i626w"
+[sub_resource type="Resource" id="Resource_n0gpu"]
+resource_local_to_scene = true
+script = ExtResource("11_yqmhn")
+angy_personality_bonus = 3
+dice_goal_number = 5
+personality_decrease_modifier_agression = 1.2
+personality_aggresion = 3
+energy_healing_percentage = 1.0
+metadata/_custom_type_script = "uid://cx5ba8cqethcy"
 
-[node name="RefrenceCrossRoad" parent="." node_paths=PackedStringArray("MainNode", "TurnHandler", "DialogicControl", "PlayerGroup", "EnemyGroup", "Menu", "Order", "AbiCard", "ActButtonHandler", "BagHandler", "RunHandler", "ProCamera", "UI") instance=ExtResource("2_yjw73")]
+[sub_resource type="Resource" id="Resource_yjw73"]
+resource_local_to_scene = true
+script = ExtResource("8_v1egt")
+name = "Baller"
+Id = 0
+Friend_or_Foe = 1
+MAX_HP = 17
+MAX_ENG = 17
+HP = 17
+ENG = 17
+Attack_Type = 1
+Enemy_AI_type = "Angry"
+PlayerDeck = ExtResource("12_673cw")
+Defense = 2
+MAX_EMP = 4
+Base_Phisical_Attack = 2
+Speed = 1
+
+[node name="testing ground" type="Node2D"]
+script = ExtResource("1_n0gpu")
+
+[node name="Turn_Handler" parent="." instance=ExtResource("2_yjw73")]
+
+[node name="RefrenceCrossRoad" parent="." node_paths=PackedStringArray("MainNode", "TurnHandler", "DialogicControl", "PlayerGroup", "EnemyGroup", "Menu", "Order", "AbiCard", "ActButtonHandler", "BagHandler", "RunHandler", "ProCamera", "UI") instance=ExtResource("3_q1dkk")]
 MainNode = NodePath("..")
 TurnHandler = NodePath("../Turn_Handler")
 DialogicControl = NodePath("../DialogicModule")
-PlayerGroup = NodePath("../NavigationRegion2D/Player_group")
-EnemyGroup = NodePath("../NavigationRegion2D/Enemy_group")
+PlayerGroup = NodePath("../NavigationRegion2D/player_group")
+EnemyGroup = NodePath("../NavigationRegion2D/enemy_group")
 Menu = NodePath("../UI_battle_menu/Menu")
 Order = NodePath("../UI_battle_menu/Order_counter")
 AbiCard = NodePath("../UI_battle_menu/Ability_Card_choice")
@@ -82,37 +110,32 @@ RunHandler = NodePath("../UI_battle_menu/Run_Panel_choice")
 ProCamera = NodePath("../Camera2D")
 UI = NodePath("../UI_battle_menu")
 
-[node name="Turn_Handler" parent="." instance=ExtResource("3_q1dkk")]
-
-[node name="Run" parent="Turn_Handler" index="3"]
-script = ExtResource("4_yjw73")
-
 [node name="DialogicModule" parent="." instance=ExtResource("4_xu4ym")]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
-visible = false
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
 
-[node name="Player_group" type="Node2D" parent="NavigationRegion2D"]
+[node name="player_group" type="Node2D" parent="NavigationRegion2D"]
 script = ExtResource("5_cvsfk")
-metadata/_custom_type_script = "uid://1ptjq2cq8aux"
 
-[node name="Player" parent="NavigationRegion2D/Player_group" instance=ExtResource("6_qawmk")]
-position = Vector2(-135, 2)
-Fight_stats = SubResource("Resource_slkta")
+[node name="Player" parent="NavigationRegion2D/player_group" instance=ExtResource("6_qawmk")]
+position = Vector2(-42, 0)
+Fight_stats = SubResource("Resource_crv2h")
 
-[node name="Enemy_group" type="Node2D" parent="NavigationRegion2D"]
+[node name="enemy_group" type="Node2D" parent="NavigationRegion2D"]
 script = ExtResource("9_o5rje")
-metadata/_custom_type_script = "uid://cg06exgelwcxu"
 
-[node name="Enemy" parent="NavigationRegion2D/Enemy_group" instance=ExtResource("10_lna03")]
-position = Vector2(130, 6)
-EnemyAI = SubResource("Resource_0018x")
-Fight_stats = SubResource("Resource_7tvt8")
+[node name="Enemy" parent="NavigationRegion2D/enemy_group" instance=ExtResource("10_lna03")]
+position = Vector2(50, 0)
+EnemyAI = SubResource("Resource_tgo71")
+Fight_stats = SubResource("Resource_5rel8")
+
+[node name="Enemy2" parent="NavigationRegion2D/enemy_group" instance=ExtResource("10_lna03")]
+position = Vector2(91, 24)
+EnemyAI = SubResource("Resource_n0gpu")
+Fight_stats = SubResource("Resource_yjw73")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(4, 4)
 
 [node name="UI_battle_menu" parent="." instance=ExtResource("13_7lty3")]
 

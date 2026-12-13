@@ -47,6 +47,7 @@ var BoardState: Dictionary = {
 	"closest_player":[],
 	"players_with_status_effect":[]
 }
+
 var enemy_current_ENG
 var enemy_current_HP
 var target

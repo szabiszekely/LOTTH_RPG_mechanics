@@ -40,63 +40,89 @@ class_name BallerAI
 # Baller has no items
 
 # This is the ballers AI logic
-var personality = { #for now, every trait has more effect, the smaller the value(easy fix, too lazy fu)
-	"aggro" = 1,
-	"bravery" = 1,
+
+var personality := { #for now, every trait has more effect, the smaller the value(easy fix, too lazy fu)
+	"aggro" = 1, #heigher chance of attack
+	"bravery" = 1, #heigher chance to do a defensive action
+	"teamWork" = 1, #heigher chance to help your team
 }
 
 @warning_ignore("unused_parameter")
 func _EnemyAI(deck): ##not yet designed well for battles with multiple players/enemies
 	
+	var enemies: Array = initiative.sorted_enemies
+	var players: Array = initiative.sorted_player
+	
+	var canHeal = true
+	
 	var actions = {
-		"attack": 0,
-		"heal": 0,
+		"attack": {
+			"weight": 0
+		},
+		"heal": {
+			"weight": 0
+		},
 		"run": 0
 	}
 	
+	var spectrum = getStats(enemies, players)
 	
-	var pStats = {
-		"mHP": 1,
-		"HP": 1,
-		"DMG": 1
-	}
 	
-	var eStats = {
-		"mHP": 1,
-		"HP": 1,
-		"DMG": 1
-	}
-	var canHeal = true #can the enemy heal?
-	
-	#the whole group is treated as one Unit: suboptimal solution. has to work for now
-	for i in initiative.sorted_player: #collect every player stats
-		pStats.mHP += i.Fight_stats.MAX_HP
-		pStats.HP += i.Fight_stats.HP
-		pStats.DMG += i.Fight_stats.Base_Phisical_Attack
-	
-	for i in initiative.sorted_enemies:
-		eStats.mHP += i.Fight_stats.MAX_HP
-		eStats.HP += i.Fight_stats.HP
-		eStats.DMG += i.Fight_stats.Base_Phisical_Attack
-	
-	if eStats.HP >= eStats.mHP: #If enemy 1s turn, and enemy 2 is low, enemy 1 might heal himself: fix later
-		actions.heal = compare(pStats.HP, eStats.HP, personality.bravery)
-		
-		actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro)
-	
-	else: #is the enemy is not on full HP he decides how important is healing/attacking
-		actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro * 2)
-		
-		actions.heal = compare(pStats.HP, eStats.HP, personality.bravery)
-	
-	actions.attack = (actions.attack + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3 #the less hits needed, to beat the enemy, the less the enemy attacks
-	actions.heal = (actions.heal + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3
-	
-	if !canHeal:
-		actions.run = actions.heal #maybe change it, so fleeing is a rare event? idk
+	if canHeal:
+		for enemy in spectrum.enemies.HP:
+			actions.heal.weight += compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.teamWork if enemy == self else personality.bravery)
+			
+			if enemy == self:
+				actions[enemy] = compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.bravery)
+				return
+			
+			actions.heal.weight += compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.teamWork)
 	
 	print(actions)
-	print(weightedPick(actions))
+	#var pStats = {
+		#"mHP": 1,
+		#"HP": 1,
+		#"DMG": 1
+	#}
+	#
+	#var eStats = {
+		#"mHP": 1,
+		#"HP": 1,
+		#"DMG": 1
+	#}
+	#
+	#var canHeal = true #can the enemy heal?
+	#
+	##the whole group is treated as one Unit: suboptimal solution. has to work for now
+	#for i in initiative.sorted_player: #collect every player stats
+		#pStats.mHP += i.Fight_stats.MAX_HP
+		#pStats.HP += i.Fight_stats.HP
+		#pStats.DMG += i.Fight_stats.Base_Phisical_Attack
+	#
+	#for i in initiative.sorted_enemies:
+		#eStats.mHP += i.Fight_stats.MAX_HP
+		#eStats.HP += i.Fight_stats.HP
+		#eStats.DMG += i.Fight_stats.Base_Phisical_Attack
+	#print(initiative.sorted_enemies)
+	#
+	#if eStats.HP >= eStats.mHP: #If enemy 1s turn, and enemy 2 is low, enemy 1 might heal himself: fix later
+		#actions.heal = compare(enemy_current_HP, eStats.mHP, personality.bravery)
+		#
+		#actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro)
+	#
+	#else: #is the enemy is not on full HP he decides how important is healing/attacking
+		#actions.attack = 1 - compare(pStats.HP * personality.bravery, eStats.HP * personality.bravery, personality.aggro * 2)
+		#
+		#actions.heal = compare(pStats.HP, eStats.HP, personality.bravery)
+	#
+	#actions.attack = (actions.attack + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3 #the less hits needed, to beat the enemy, the less the enemy attacks
+	#actions.heal = (actions.heal + (1-compare(pStats.HP/eStats.DMG, eStats.HP/pStats.DMG, personality.aggro))*2)/3
+	#
+	#if !canHeal:
+		#actions.run = actions.heal #maybe change it, so fleeing is a rare event? idk
+	#
+	#print(actions)
+	#print(weightedPick(actions))
 	
 	
 
@@ -119,8 +145,42 @@ func weightedPick(lootTable: Dictionary):
 
 func compare(value1: float, value2: float, pTrait: float) -> float: ##returns an adventage as a value between 1 & -1. value1 is the perspective value2 is compared to(if value2 is higher then value1, returns  < 0)
 	
-	var result : float = (value1-value2) * pTrait * 0.01
+	var result : float = (value1-value2) * 1/pTrait * 0.01
 	result = ((result**2)/(result**2+1)) * abs(result)
+	
+	return result
+
+func getStats(enemies: Array, players: Array) -> Dictionary:
+	
+	#for now, you have to manueally put in data you want to collect/use. you could just save the "Fighting_stats" data sheet in here but not sure about performance. If you get too annoyed it should be a quick change.
+	var result: Dictionary = { #values have to equal the values in "Fight_stats"
+		"enemies": {
+			"HP": [],
+			"MAX_HP": [],
+			"Base_Phisical_Attack": [],
+		},
+		
+		"players": {
+			"HP": [],
+			"MAX_HP": [],
+			"Base_Phisical_Attack": [],
+		}
+	}
+	
+	for i in result.enemies:
+		result.enemies[i] = sortBy(enemies, i)
+	for i in result.players:
+		result.players[i] = sortBy(players, i)
+	
+	
+	
+	return result
+
+func sortBy(list: Array, stat: String) -> Array:
+	var result: Array = list
+	
+	result.sort_custom(func(a, b):
+		return a.Fight_stats.get(stat) < b.Fight_stats.get(stat))
 	
 	return result
 
@@ -140,7 +200,7 @@ func compare(value1: float, value2: float, pTrait: float) -> float: ##returns an
 	## ENG restoring area
 	## if the AI is low on ENG then it starts to roll for heals
 	## the lower it is, the higher the chance of heal
-	#if  energy_restore_bottomline <= enemy_current_ENG and enemy_current_ENG <= energy_restore_upperline: # roll to heal
+	#if energy_restore_bottomline <= enemy_current_ENG and enemy_current_ENG <= energy_restore_upperline: # roll to heal
 		#var random_chance = randf_range(0,1)
 		#if energy_healing_percentage <= random_chance:
 			#enemy_group.all_e_action.push_back(["atk",1,enemy_it_self,enemy_it_self,Defense_deck[0]])
