@@ -2,6 +2,20 @@ extends BattleMain
 
 #@export var kb_force = 5.0
 
+#func _ready_child():
+	#enemy_group.enemies[1]._take_damage(100,0,enemy_group.enemies[0])
+	#enemy_group.enemies[2]._take_damage(100,0,enemy_group.enemies[0])
+	#enemy_group.enemies[3]._take_damage(100,0,enemy_group.enemies[0])
+	#enemy_group.enemies[3].CharacterIsOut = true
+	#enemy_group.enemies[3].CanGetTheFinalBlow  = true
+	#enemy_group.enemies[1].CharacterIsOut = true
+	#enemy_group.enemies[1].CanGetTheFinalBlow = true
+	#enemy_group.enemies[2].CharacterIsOut = true
+	#enemy_group.enemies[2].CanGetTheFinalBlow = true
+	#enemy_group.enemies[0]._take_damage(32,0,enemy_group.enemies[0])
+
+
+
 func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("debug_button"):
@@ -20,8 +34,8 @@ func _process(_delta: float) -> void:
 		#enemy_group.enemies[0].Fight_stats._Database_append(enemy_group.enemies[0].Fight_stats.STAT_Resource._Stat_change("Turn",1,Data.get_stats_types(Data.get_card_stats("Leader Aura"))))
 		#enemy_group.enemies[0].Fight_stats._Apply_Stats()
 		#print(enemy_group.enemies[0].Fight_stats["Stat_Boosts"])
-
-		player_group.player[0]._take_damage(150,0,enemy_group.enemies[0])
+		 
+		#player_group.player[0]._take_damage(150,0,enemy_group.enemies[0])
 		
 		#player_group.player[1]._take_damage(1,1,enemy_group.enemies[0])
 		#player_group.player[2]._take_damage(1,1,enemy_group.enemies[0])

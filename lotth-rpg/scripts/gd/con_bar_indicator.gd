@@ -89,7 +89,7 @@ func bar_damage_taken(damage:int):
 			tweens.tween_property(energy_text,"position",Vector2(energy_text.position.x + 10,energy_text.position.y),0.05).set_trans(Tween.TRANS_BOUNCE)
 			tweens.tween_property(energy_text,"position",Vector2(energy_pos.position.x,energy_text.position.y),0.05).set_trans(Tween.TRANS_BOUNCE)
 			assined_characters.Fight_stats.ENG -= 1
-			await get_tree().create_timer(0.32).timeout
+			await get_tree().create_timer(0.42).timeout # 0.32
 			if assined_characters.Fight_stats.ENG <= 0:
 				assined_characters.Fight_stats.ENG = 0
 		# same here, but for the hp
@@ -100,39 +100,8 @@ func bar_damage_taken(damage:int):
 			tweens.tween_property(health_text,"position",Vector2(health_text.position.x + 10,health_text.position.y),0.05).set_trans(Tween.TRANS_BOUNCE)
 			tweens.tween_property(health_text,"position",Vector2(health_pos.position.x,health_text.position.y),0.05).set_trans(Tween.TRANS_BOUNCE)
 			assined_characters.Fight_stats.HP -= 1
-			await get_tree().create_timer(0.32).timeout
-		
-		# if the HP is bellow 0 then I just turn on CharacterIsOut
-		if assined_characters.Fight_stats.HP <= 0:
-			assined_characters.Fight_stats.HP = 0
-			assined_characters.CharacterIsOut = true
-			
-			if assined_characters.Fight_stats.Friend_or_Foe == 0:
-				var knocked_out_counter_player = 0
-				for j in assined_characters.Initiative.sorted_player:
-					if j.CharacterIsOut == true:
-						knocked_out_counter_player += 1
-				if knocked_out_counter_player >= len(assined_characters.Initiative.sorted_player):
-					# End of the game
-					var instance = preload("res://scenes/con_fade.tscn").instantiate()
-					assined_characters.RefrenceNode.UI.add_child(instance)
-					instance._fade_in(4)
-					await instance.faded_in
-					get_tree().quit()
-			else:
-				var knocked_out_counter_enemy = 0
-				for j in assined_characters.Initiative.sorted_enemies:
-					if j.CharacterIsOut == true:
-						knocked_out_counter_enemy += 1
-				if knocked_out_counter_enemy >= len(assined_characters.Initiative.sorted_enemies):
-					var instance:Victory_Screen = preload("res://scenes/con_victory_screen.tscn").instantiate()
-					assined_characters.RefrenceNode.UI.add_child(instance)
-					instance.gold_gained = 100 ## Automatic money gain
-					instance._write()
-					instance._victory_screen_fade_in()
-				
-		else:
-			assined_characters.CharacterIsOut = false
+			await get_tree().create_timer(0.42).timeout # 0.32
+		check_for_outed_players()
 
 # this is for the bar recovery
 func bar_health_restored(health_gain:int,heal_eng_or_health: int):
@@ -151,6 +120,49 @@ func bar_health_restored(health_gain:int,heal_eng_or_health: int):
 					assined_characters.Fight_stats.HP += 1
 					await get_tree().create_timer(0.15).timeout
 	assined_characters._comprassed_heal_damage(health_gain,heal_eng_or_health)
+
+func bar_cost_removed(damage:int):
+	for i in damage:
+		if not assined_characters.Fight_stats.ENG <= 0 :
+			ENG_bar.decrease_bar_value(1)
+			assined_characters.Fight_stats.ENG -= 1
+			if assined_characters.Fight_stats.ENG <= 0:
+				assined_characters.Fight_stats.ENG = 0
+		elif not assined_characters.Fight_stats.HP <= 0:
+			HP_bar.decrease_bar_value(1)
+			assined_characters.Fight_stats.HP -= 1
+			if assined_characters.Fight_stats.HP <= 0:
+				assined_characters.Fight_stats.HP = 0
+				assined_characters.CharacterIsOut = true
+		check_for_outed_players()
+
+
+func check_for_outed_players():
+	# if the HP is bellow 0 then I just turn on CharacterIsOut
+	if assined_characters.Fight_stats.HP <= 0:
+		assined_characters.Fight_stats.HP = 0
+		assined_characters.CharacterIsOut = true
+		
+		if assined_characters.Fight_stats.Friend_or_Foe == 0:
+			var knocked_out_counter_player = 0
+			for j in assined_characters.Initiative.sorted_player:
+				if j.CharacterIsOut == true:
+					knocked_out_counter_player += 1
+			if knocked_out_counter_player >= len(assined_characters.Initiative.sorted_player):
+				# End of the game
+				assined_characters.RefrenceNode.TurnHandler.battleEnd_Won_or_Lost = false
+				assined_characters.RefrenceNode.TurnHandler.battleEnd = true
+		else:
+			var knocked_out_counter_enemy = 0
+			for j in assined_characters.Initiative.sorted_enemies:
+				if j.CharacterIsOut == true:
+					knocked_out_counter_enemy += 1
+			if knocked_out_counter_enemy >= len(assined_characters.Initiative.sorted_enemies):
+				assined_characters.RefrenceNode.TurnHandler.battleEnd_Gold = 100
+				assined_characters.RefrenceNode.TurnHandler.battleEnd = true
+	else:
+		assined_characters.CharacterIsOut = false
+
 
 func _set_name_tag(value:String)->void:
 	name_tag.text = value

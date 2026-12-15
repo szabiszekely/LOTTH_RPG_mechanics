@@ -8,6 +8,7 @@ class_name Victory_Screen
 @onready var soul: RichTextLabel = $Panel/Soul
 @onready var left: RichTextLabel = $Panel/Left
 @onready var press_anything: RichTextLabel = $Panel/Press_anything
+@onready var tittle: RichTextLabel = $Panel/Won
 
 @export var gold_gained: int = 0
 @export var items_gained: Dictionary = {}
@@ -16,6 +17,7 @@ class_name Victory_Screen
 signal press_anything_right_now
 
 var can_continue: bool = false
+var won_or_lost: bool = true
 
 func _ready() -> void:
 	press_anything.hide()
@@ -23,12 +25,18 @@ func _ready() -> void:
 	
 
 func _victory_screen_fade_in():
+	if won_or_lost:
+		tittle.text = ">You won!"
+	else:
+		tittle.text = ">You lost!"
+
 	panel.scale = Vector2(2.1,2.1)
 	var tween = get_tree().create_tween()
 	tween.tween_property(panel,"scale",Vector2(1,1),1.2).set_trans(Tween.TRANS_BACK)
 	await tween.finished
-	particle_1.restart()
-	particle_2.restart()
+	if won_or_lost:
+		particle_1.restart()
+		particle_2.restart()
 	await get_tree().create_timer(2).timeout
 	press_anything.show()
 	can_continue = true

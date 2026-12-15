@@ -22,6 +22,12 @@ class_name Turn_Handler
 
 
 var baseTiming: float
+var battleEnd: bool = false
+var battleEnd_Gold: int = 0
+var battleEnd_Soul: int = 0
+var battleEnd_Item: Dictionary = {}
+var battleEnd_Won_or_Lost: bool = true
+
 
 # [Key , Sub_Key , From Character ,To Character, Data 1, Data 2, Data 3]
 # ["attack", 2 , Player1, Player2, HP]
@@ -147,13 +153,24 @@ func _actions(stack):
 				i[2].Fight_stats._Apply_Stats()
 				i[2].Fight_stats.In_Defense = false
 	#-------------------------------------------
-	RefrenceNode.Order._slide_down_the_order(len(initiative.all_rolls))
-	stack.clear()
-	initiative.initiative_index = 0
-	initiative.action_start = false
-	await Engine.get_main_loop().create_timer(initiative.timeSpentBetweenTurns).timeout
-	main_scene._reset()
-	await Engine.get_main_loop().create_timer(1.5).timeout
-	RefrenceNode.Order._reset_back_to_the_start()
-	Menu.menu_can_be_canled = true
+	if !battleEnd:
+		RefrenceNode.Order._slide_down_the_order(len(initiative.all_rolls))
+		stack.clear()
+		initiative.initiative_index = 0
+		initiative.action_start = false
+		await Engine.get_main_loop().create_timer(initiative.timeSpentBetweenTurns).timeout
+		main_scene._reset()
+		await Engine.get_main_loop().create_timer(1.5).timeout
+		RefrenceNode.Order._reset_back_to_the_start()
+		Menu.menu_can_be_canled = true
+	else:
+		var instance:Victory_Screen = preload("res://scenes/con_victory_screen.tscn").instantiate()
+		RefrenceNode.UI.add_child(instance)
+		instance.gold_gained = battleEnd_Gold ## Automatic money gain
+		instance.soul_gained = battleEnd_Soul
+		instance.items_gained = battleEnd_Item
+		instance.won_or_lost = battleEnd_Won_or_Lost
+		instance._write()
+		instance._victory_screen_fade_in()
+
 	#-------------------------------------------

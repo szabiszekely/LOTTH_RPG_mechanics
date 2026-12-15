@@ -192,7 +192,7 @@ Menu = NodePath("../UI_battle_menu/Menu")
 Order = NodePath("../UI_battle_menu/Order_counter")
 AbiCard = NodePath("../UI_battle_menu/Ability_Card_choice")
 ActButtonHandler = NodePath("../UI_battle_menu/Action_Panel_choice")
-BagHandler = NodePath("../UI_battle_menu/Bagpack")
+BagHandler = NodePath("../UI_battle_menu/bagpack_panel_choice/Bagpack")
 RunHandler = NodePath("../UI_battle_menu/Run_Panel_choice")
 ProCamera = NodePath("../Camera2D")
 UI = NodePath("../UI_battle_menu")
@@ -289,4 +289,6 @@ texture = ExtResource("21_f4i1w")
 
 [editable path="Turn_Handler"]
 [editable path="UI_battle_menu"]
+[editable path="UI_battle_menu/bagpack_panel_choice"]
+[editable path="UI_battle_menu/bagpack_panel_choice/Bagpack"]
 [editable path="UI_battle_menu/Order_counter"]
