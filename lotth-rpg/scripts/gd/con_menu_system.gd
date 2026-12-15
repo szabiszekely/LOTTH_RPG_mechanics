@@ -153,7 +153,6 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and menu_can_be_canled and player_group.all_moves_p != len(player_group.all_p_actions):
-		RefrenceNode.Audio._add_sound(self,"cancel",-8)
 		menu_can_be_canled = false
 		match current_state:
 			# goes back to the previous player
@@ -323,13 +322,11 @@ func switching_buttons():
 		menu.show()
 
 func _on_abilities_pressed() -> void:
-	RefrenceNode.Audio._add_sound(RefrenceNode.MainNode,"highlight",-6)
 	vanish()
 	abi_container = true
 	current_state = Menu_state.ABILITES
 
 func _on_action_pressed() -> void:
-	RefrenceNode.Audio._add_sound(self,"highlight",-6)
 	vanish()
 	act = true
 	choose_enemy_container = true
@@ -337,7 +334,6 @@ func _on_action_pressed() -> void:
 	current_state = Menu_state.CHOOSING_ENEMIES
 
 func _on_movement_pressed() -> void:
-	RefrenceNode.Audio._add_sound(self,"highlight",-6)
 	if !Initiative.sorted_player[player_group.p_index].movement_restriction:
 		vanish()
 		move_container = true
@@ -350,14 +346,12 @@ func _on_movement_pressed() -> void:
 
 	
 func _on_bagpack_pressed() -> void:
-	RefrenceNode.Audio._add_sound(self,"highlight",-6)
 	vanish()
 	bag = true
 	bag_container = true
 	current_state = Menu_state.BAG
 
 func _on_run_pressed() -> void:
-	RefrenceNode.Audio._add_sound(self,"highlight",-6)
 
 	vanish()
 	run_container = true
