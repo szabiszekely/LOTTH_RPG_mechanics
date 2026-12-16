@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://lefcxfibngga"]
+[gd_scene load_steps=20 format=3 uid="uid://lefcxfibngga"]
 
 [ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_n0gpu"]
 [ext_resource type="PackedScene" uid="uid://b00vxr8wtbm0f" path="res://scenes/mod_turn_handler.tscn" id="2_yjw73"]
@@ -15,6 +15,26 @@
 [ext_resource type="PackedScene" uid="uid://bokwx0ajkfdcy" path="res://scenes/scn_UI_battle_menu.tscn" id="13_7lty3"]
 
 [sub_resource type="Resource" id="Resource_crv2h"]
+resource_local_to_scene = true
+script = ExtResource("8_v1egt")
+name = "Lil Goofy Guy again"
+Id = 999
+Friend_or_Foe = 0
+MAX_HP = 25
+MAX_ENG = 25
+HP = 25
+ENG = 25
+Soul_Type = 1
+PlayerDeck = ExtResource("7_6shno")
+Defense = 4
+Magic_Defense = 4
+MAX_EMP = 1000
+Base_Phisical_Attack = 2
+Base_Magical_Attack = 1
+Speed = 2
+range_in_cm = 15.0
+
+[sub_resource type="Resource" id="Resource_q1dkk"]
 resource_local_to_scene = true
 script = ExtResource("8_v1egt")
 name = "Lil Goofy Guy again"
@@ -120,6 +140,10 @@ script = ExtResource("5_cvsfk")
 [node name="Player" parent="NavigationRegion2D/player_group" instance=ExtResource("6_qawmk")]
 position = Vector2(-42, 0)
 Fight_stats = SubResource("Resource_crv2h")
+
+[node name="Player2" parent="NavigationRegion2D/player_group" instance=ExtResource("6_qawmk")]
+position = Vector2(-80, 30)
+Fight_stats = SubResource("Resource_q1dkk")
 
 [node name="enemy_group" type="Node2D" parent="NavigationRegion2D"]
 script = ExtResource("9_o5rje")

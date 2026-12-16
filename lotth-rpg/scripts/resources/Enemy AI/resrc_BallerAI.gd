@@ -41,19 +41,22 @@ class_name BallerAI
 
 # This is the ballers AI logic
 
-var personality := { #for now, every trait has more effect, the smaller the value(easy fix, too lazy fu)
+var personality := { 
 	"aggro" = 1, #heigher chance of attack
 	"bravery" = 1, #heigher chance to do a defensive action
 	"teamWork" = 1, #heigher chance to help your team
+	"selfishness" = 1, #higher chance to heal yourself
 }
+
+var HPPriority = 0.40 ##how much the value of HP is values(so if 0.7 then the character cares about HP to 70%)
 
 @warning_ignore("unused_parameter")
 func _EnemyAI(deck): ##not yet designed well for battles with multiple players/enemies
 	
-	var enemies: Array = initiative.sorted_enemies
-	var players: Array = initiative.sorted_player
+	var enemies: Array = enemy_group.enemies
+	var players: Array = player_group.player
 	
-	var canHeal = true
+	var canHealENG = true
 	
 	var actions = {
 		"attack": {
@@ -68,17 +71,37 @@ func _EnemyAI(deck): ##not yet designed well for battles with multiple players/e
 	var spectrum = getStats(enemies, players)
 	
 	
-	if canHeal:
+	if canHealENG:
 		for enemy in spectrum.enemies.HP:
-			actions.heal.weight += compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.teamWork if enemy == self else personality.bravery)
 			
 			if enemy == self:
-				actions[enemy] = compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.bravery)
+				actions.heal[enemy] = -(compare(enemy.Fight_stats.HP, enemy.Fight_stats.MAX_HP, personality.selfishness) * HPPriority + compare(enemy.Fight_stats.ENG, enemy.Fight_stats.MAX_ENG, personality.selfishness) * (1-HPPriority))
 				return
 			
-			actions.heal.weight += compare(enemy.Fight_stats.HP, enemy.Fight_stats.HP, personality.teamWork)
+			actions.heal[enemy] = -(compare(enemy.Fight_stats.HP, enemy.Fight_stats.MAX_HP, personality.teamWork) * HPPriority + compare(enemy.Fight_stats.ENG, enemy.Fight_stats.MAX_ENG, personality.teamWork) * (1-HPPriority))
+			#print([str(enemy.Fight_stats.HP) + "/" + str(enemy.Fight_stats.MAX_HP), str(enemy.Fight_stats.ENG) + "/" + str(enemy.Fight_stats.MAX_ENG)])
+		
+		for a in actions.heal:
+			if typeof(a) != 4:
+				actions.heal.weight += actions.heal[a]
+	else:
+		actions.run = -(compare(enemy_it_self.Fight_stats.HP, enemy_it_self.Fight_stats.MAX_HP, personality.selfishness) * HPPriority + compare(enemy_it_self.Fight_stats.ENG, enemy_it_self.Fight_stats.MAX_ENG, personality.selfishness) * (1-HPPriority))
+	
+	var count = 0
+	for player in spectrum.players.HP:
+		count += 1
+		actions.attack[player] = compare((enemy_it_self.Fight_stats.HP+enemy_it_self.Fight_stats.ENG)/player.Fight_stats.Base_Phisical_Attack, player.Fight_stats.HP+player.Fight_stats.HP/enemy_it_self.Fight_stats.Base_Phisical_Attack, personality.aggro)
+		actions.attack.weight += actions.attack[player]
+	
+	
 	
 	print(actions)
+	print([weightedPick({
+		"attack": actions.attack.weight,
+		"heal": actions.heal.weight,
+		"run": actions.run,
+	})])
+	
 	#var pStats = {
 		#"mHP": 1,
 		#"HP": 1,
@@ -145,8 +168,8 @@ func weightedPick(lootTable: Dictionary):
 
 func compare(value1: float, value2: float, pTrait: float) -> float: ##returns an adventage as a value between 1 & -1. value1 is the perspective value2 is compared to(if value2 is higher then value1, returns  < 0)
 	
-	var result : float = (value1-value2) * 1/pTrait * 0.01
-	result = ((result**2)/(result**2+1)) * abs(result)
+	var result : float = (value1-value2) * 1/pTrait * 999/(value2)**2
+	result = ((result**2)/(result**2+1)) * sign(result)
 	
 	return result
 
@@ -156,13 +179,17 @@ func getStats(enemies: Array, players: Array) -> Dictionary:
 	var result: Dictionary = { #values have to equal the values in "Fight_stats"
 		"enemies": {
 			"HP": [],
+			"ENG": [],
 			"MAX_HP": [],
+			"MAX_ENG": [],
 			"Base_Phisical_Attack": [],
 		},
 		
 		"players": {
 			"HP": [],
+			"ENG": [],
 			"MAX_HP": [],
+			"MAX_ENG": [],
 			"Base_Phisical_Attack": [],
 		}
 	}
@@ -173,7 +200,7 @@ func getStats(enemies: Array, players: Array) -> Dictionary:
 		result.players[i] = sortBy(players, i)
 	
 	
-	
+	enemy_group.all_e_action.push_back(["pass_character", 0, enemy_it_self, enemy_it_self])
 	return result
 
 func sortBy(list: Array, stat: String) -> Array:
