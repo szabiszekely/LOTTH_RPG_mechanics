@@ -1,9 +1,10 @@
-[gd_scene load_steps=27 format=3 uid="uid://dn0ihawxqec55"]
+[gd_scene load_steps=28 format=3 uid="uid://dn0ihawxqec55"]
 
 [ext_resource type="Shader" uid="uid://cunpnsww68d3n" path="res://scripts/gdshader/Pixel_Shader.gdshader" id="1_kwko4"]
 [ext_resource type="Texture2D" uid="uid://cspybnmfucf5g" path="res://assets/sprite/Player/spr_Player_Sprite_Sheet.png" id="1_vo6q2"]
 [ext_resource type="Texture2D" uid="uid://bkeeqjwy0n727" path="res://assets/sprite/Simple Enemie/spr_Current_Enemy_indicator.png" id="3_4liuj"]
 [ext_resource type="Texture2D" uid="uid://cjii3gbml0xmg" path="res://assets/sprite/Items/spike.png" id="3_kwko4"]
+[ext_resource type="Script" uid="uid://ce4663ihappnk" path="res://addons/resonate/sound_manager/sound_bank.gd" id="5_s3p7h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3p7h"]
 resource_local_to_scene = true
@@ -193,3 +194,7 @@ texture = ExtResource("3_kwko4")
 use_fixed_seed = true
 seed = 3623430450
 process_material = SubResource("ParticleProcessMaterial_plvx4")
+
+[node name="SoundBank" type="Node" parent="."]
+script = ExtResource("5_s3p7h")
+metadata/_custom_type_script = "uid://ce4663ihappnk"

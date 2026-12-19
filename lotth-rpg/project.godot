@@ -21,6 +21,12 @@ config/icon="res://icon.svg"
 [audio]
 
 video/autoload_on_startup=true
+manager/sound/bus="Sound"
+manager/sound/pool_1D_size=16
+manager/sound/pool_2D_size=16
+manager/sound/pool_3D_size=16
+manager/sound/max_polyphony=32
+manager/music/bus="Music"
 
 [autoload]
 
@@ -28,6 +34,8 @@ procam="*res://addons/ProCam2D/scripts/autoload.gd"
 Data="*res://scripts/data/hand_data.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 AlwaysOn="*res://scripts/gd/scr_always_on.gd"
+SoundManager="*res://addons/resonate/sound_manager/sound_manager.gd"
+MusicManager="*res://addons/resonate/music_manager/music_manager.gd"
 
 [dialogic]
 
@@ -129,7 +137,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/ProCam2D/plugin.cfg", "res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/ProCam2D/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/resonate/plugin.cfg")
 
 [file_customization]
 
