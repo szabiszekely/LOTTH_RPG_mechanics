@@ -5,66 +5,68 @@
 [node name="AudioModule" type="Node"]
 script = ExtResource("1_dgqk6")
 
-[node name="1" type="AudioStreamPlayer2D" parent="."]
+[node name="Sound Channels" type="Node" parent="."]
 
-[node name="2" type="AudioStreamPlayer2D" parent="."]
+[node name="1" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="3" type="AudioStreamPlayer2D" parent="."]
+[node name="2" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="4" type="AudioStreamPlayer2D" parent="."]
+[node name="3" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="5" type="AudioStreamPlayer2D" parent="."]
+[node name="4" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="6" type="AudioStreamPlayer2D" parent="."]
+[node name="5" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="7" type="AudioStreamPlayer2D" parent="."]
+[node name="6" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="8" type="AudioStreamPlayer2D" parent="."]
+[node name="7" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="9" type="AudioStreamPlayer2D" parent="."]
+[node name="8" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="10" type="AudioStreamPlayer2D" parent="."]
+[node name="9" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="11" type="AudioStreamPlayer2D" parent="."]
+[node name="10" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="12" type="AudioStreamPlayer2D" parent="."]
+[node name="11" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="13" type="AudioStreamPlayer2D" parent="."]
+[node name="12" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="14" type="AudioStreamPlayer2D" parent="."]
+[node name="13" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="15" type="AudioStreamPlayer2D" parent="."]
+[node name="14" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="16" type="AudioStreamPlayer2D" parent="."]
+[node name="15" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="17" type="AudioStreamPlayer2D" parent="."]
+[node name="16" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="18" type="AudioStreamPlayer2D" parent="."]
+[node name="17" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="19" type="AudioStreamPlayer2D" parent="."]
+[node name="18" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="20" type="AudioStreamPlayer2D" parent="."]
+[node name="19" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="21" type="AudioStreamPlayer2D" parent="."]
+[node name="20" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="22" type="AudioStreamPlayer2D" parent="."]
+[node name="21" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="23" type="AudioStreamPlayer2D" parent="."]
+[node name="22" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="24" type="AudioStreamPlayer2D" parent="."]
+[node name="23" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="25" type="AudioStreamPlayer2D" parent="."]
+[node name="24" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="26" type="AudioStreamPlayer2D" parent="."]
+[node name="25" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="27" type="AudioStreamPlayer2D" parent="."]
+[node name="26" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="28" type="AudioStreamPlayer2D" parent="."]
+[node name="27" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="29" type="AudioStreamPlayer2D" parent="."]
+[node name="28" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="30" type="AudioStreamPlayer2D" parent="."]
+[node name="29" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="31" type="AudioStreamPlayer2D" parent="."]
+[node name="30" type="AudioStreamPlayer2D" parent="Sound Channels"]
 
-[node name="32" type="AudioStreamPlayer2D" parent="."]
+[node name="31" type="AudioStreamPlayer2D" parent="Sound Channels"]
+
+[node name="32" type="AudioStreamPlayer2D" parent="Sound Channels"]
