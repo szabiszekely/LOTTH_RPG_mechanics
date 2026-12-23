@@ -9,6 +9,8 @@ func _pressed() -> void:
 		self.release_focus()
 
 func _on_focus_entered() -> void:
+	if SoundManager.has_loaded:
+		SoundManager.play("menu","menuMove")
 	hover(self)
 
 func _on_focus_exited() -> void:

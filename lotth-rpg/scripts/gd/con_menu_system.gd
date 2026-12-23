@@ -323,12 +323,14 @@ func switching_buttons():
 
 func _on_abilities_pressed() -> void:
 	vanish()
+	SoundManager.play("menu","select")
 	abi_container = true
 	current_state = Menu_state.ABILITES
 
 func _on_action_pressed() -> void:
 	vanish()
 	act = true
+	SoundManager.play("menu","select")
 	choose_enemy_container = true
 	act_container = true
 	current_state = Menu_state.CHOOSING_ENEMIES
@@ -336,10 +338,12 @@ func _on_action_pressed() -> void:
 func _on_movement_pressed() -> void:
 	if !Initiative.sorted_player[player_group.p_index].movement_restriction:
 		vanish()
+		SoundManager.play("menu","select")
 		move_container = true
 		current_state = Menu_state.MOVEMENT
 	else:
 		menu_index = 2
+		SoundManager.play("menu","select")
 		#vanish()
 		switching_buttons()
 		menu_container = true
@@ -348,11 +352,13 @@ func _on_movement_pressed() -> void:
 func _on_bagpack_pressed() -> void:
 	vanish()
 	bag = true
+	SoundManager.play("menu","select")
 	bag_container = true
 	current_state = Menu_state.BAG
 
 func _on_run_pressed() -> void:
 
 	vanish()
+	SoundManager.play("menu","select")
 	run_container = true
 	current_state = Menu_state.RUN

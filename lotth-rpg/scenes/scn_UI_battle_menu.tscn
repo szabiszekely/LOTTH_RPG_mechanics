@@ -1,12 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://bokwx0ajkfdcy"]
+[gd_scene load_steps=21 format=3 uid="uid://bokwx0ajkfdcy"]
 
 [ext_resource type="Script" uid="uid://b5mrnhylpqmpw" path="res://scripts/gd/con_menu_system.gd" id="1_f5k7w"]
 [ext_resource type="PackedScene" uid="uid://cfnaj12a06bki" path="res://scenes/con_action_panel_choice.tscn" id="1_ypt22"]
 [ext_resource type="PackedScene" uid="uid://drsb61u4ojdtf" path="res://scenes/con_run_panel_choice.tscn" id="2_82t3g"]
 [ext_resource type="StyleBox" uid="uid://b6k6fhduqhal3" path="res://scripts/resources/simple_menu_theme.tres" id="3_4xss1"]
+[ext_resource type="Script" uid="uid://ce4663ihappnk" path="res://addons/resonate/sound_manager/sound_bank.gd" id="4_2vjiu"]
 [ext_resource type="PackedScene" uid="uid://chai7qifs70d2" path="res://scenes/con_bagpack_panel_choice.tscn" id="4_3toum"]
 [ext_resource type="PackedScene" uid="uid://cik4k3fvdqebn" path="res://scenes/con_order_counter_indicator.tscn" id="5_180k0"]
 [ext_resource type="Script" uid="uid://d4cud4cptiy11" path="res://scripts/gd/con_shared_menu_button.gd" id="5_fday4"]
+[ext_resource type="Script" uid="uid://36xmqkvux3vt" path="res://addons/resonate/sound_manager/sound_event_resource.gd" id="5_kqb6l"]
+[ext_resource type="AudioStream" uid="uid://c3ehhoko4rmod" path="res://assets/audio/SFX/sfx_select.wav" id="6_8lxr6"]
+[ext_resource type="AudioStream" uid="uid://djyh5lsx0bsub" path="res://assets/audio/SFX/sfx_move-around.wav" id="7_txvjj"]
 [ext_resource type="PackedScene" uid="uid://cjwahpm5wkav5" path="res://scenes/con_ability_card_choice.tscn" id="11_jdhws"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dry1"]
@@ -100,6 +104,21 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
+
+[sub_resource type="Resource" id="Resource_yy558"]
+script = ExtResource("5_kqb6l")
+name = "select"
+volume = -17.0
+streams = Array[AudioStream]([ExtResource("6_8lxr6")])
+metadata/_custom_type_script = "uid://36xmqkvux3vt"
+
+[sub_resource type="Resource" id="Resource_pyug3"]
+script = ExtResource("5_kqb6l")
+name = "menuMove"
+volume = -19.0
+pitch = 0.88
+streams = Array[AudioStream]([ExtResource("7_txvjj")])
+metadata/_custom_type_script = "uid://36xmqkvux3vt"
 
 [node name="UI_battle_menu" type="CanvasLayer"]
 layer = 2
@@ -210,6 +229,13 @@ shortcut_in_tooltip = false
 text = "Break"
 script = ExtResource("5_fday4")
 setting_position = 677.0
+
+[node name="SoundBank" type="Node" parent="Menu"]
+script = ExtResource("4_2vjiu")
+label = "menu"
+mode = 3
+events = Array[ExtResource("5_kqb6l")]([SubResource("Resource_yy558"), SubResource("Resource_pyug3")])
+metadata/_custom_type_script = "uid://ce4663ihappnk"
 
 [node name="bagpack_panel_choice" parent="." instance=ExtResource("4_3toum")]
 z_index = -1

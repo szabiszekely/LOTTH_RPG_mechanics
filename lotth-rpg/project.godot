@@ -22,10 +22,10 @@ config/icon="res://icon.svg"
 
 video/autoload_on_startup=true
 manager/sound/bus="Sound"
-manager/sound/pool_1D_size=16
-manager/sound/pool_2D_size=16
-manager/sound/pool_3D_size=16
-manager/sound/max_polyphony=32
+manager/sound/pool_1D_size=64
+manager/sound/pool_2D_size=64
+manager/sound/pool_3D_size=64
+manager/sound/max_polyphony=256
 manager/music/bus="Music"
 
 [autoload]

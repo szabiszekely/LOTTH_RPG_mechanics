@@ -56,9 +56,9 @@ func Dual_Wielding():
 	menu_system.Initiative.timeSpentBetweenTurns = 7
 
 func Thunder_Song():
-	attacker_index.skill = preload("res://scripts/resources/Indicators/Skill/AreaBoom.tres")
-	_player_set_up_for_attack()
-
+	#attacker_index.skill = preload("res://scripts/resources/Indicators/Skill/AreaBoom.tres")
+	#_player_set_up_for_attack()
+	pass
 func Curse_Of_Mya():
 	pass
 

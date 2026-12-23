@@ -51,5 +51,7 @@ position = Vector2(118, 132.00002)
 scale = Vector2(0.646466, 2.36364)
 texture = SubResource("GradientTexture2D_y3lwi")
 
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Break_out" to="." method="_on_focus_entered"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Break_out" to="." method="breaking_out_func"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Spare" to="." method="_on_focus_entered"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Spare" to="." method="spare_func"]

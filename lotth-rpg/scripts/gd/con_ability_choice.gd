@@ -150,6 +150,7 @@ func next_previouse_page_focus() -> void:
 # when you have a card selected than a little side view pops up and you can see the card that way
 # so our code just looks for the card through out its name and tries to grab the image of the same name
 func focused() -> void:
+	SoundManager.play("menu","menuMove")
 	var get_name_of_button = get_viewport().gui_get_focus_owner().text
 	var get_the_card = "res://assets/sprite/Ability Cards/" + str(get_name_of_button) + ".png"
 	card.texture = load(get_the_card)
@@ -160,6 +161,7 @@ func focused() -> void:
 var breaking_card = false
 # when you press it you will get the:
 func pressed() -> void:
+	SoundManager.play("menu","select")
 	release_tries.stop()
 	# the name of the choosen buttons name
 	var used_card_name = get_viewport().gui_get_focus_owner().text

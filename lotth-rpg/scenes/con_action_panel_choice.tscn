@@ -99,12 +99,21 @@ position = Vector2(118, 131)
 scale = Vector2(0.646466, 2.36364)
 texture = SubResource("GradientTexture2D_y3lwi")
 
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/check" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/check" to="." method="action_button_pressed" binds= [&"check"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/top_left" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/top_left" to="." method="action_button_pressed" binds= [&"top_left"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/top_right" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/top_right" to="." method="action_button_pressed" binds= [&"top_right"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/focus" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/focus" to="." method="action_button_pressed" binds= [&"focus"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/middle_left" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/middle_left" to="." method="action_button_pressed" binds= [&"middle_left"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/middle_right" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/middle_right" to="." method="action_button_pressed" binds= [&"middle_right"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/guard" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/guard" to="." method="action_button_pressed" binds= [&"guard"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/bottom_left" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/bottom_left" to="." method="action_button_pressed" binds= [&"bottom_left"]]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/bottom_right" to="." method="focused"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/bottom_right" to="." method="action_button_pressed" binds= [&"bottom_right"]]

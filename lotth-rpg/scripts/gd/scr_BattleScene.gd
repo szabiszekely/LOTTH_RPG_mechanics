@@ -18,7 +18,6 @@ func _ready() -> void:
 		#var fs = i.Fight_stats
 		#if !var_Reset_Remembering.World_type_flags.isInEnemyBeastiery(fs):
 			#var_Reset_Remembering.World_type_flags.updateEnemyBeastiery(fs,0)
-		#
 	Dialogic.VAR.set_variable("current_turn",0)
 	initiative._getting_groups(player_group,enemy_group)
 	initiative._get_the_index_with_order()
@@ -26,6 +25,14 @@ func _ready() -> void:
 	player_group._player_start_choosing()
 	RefrenceNode.DialogicControl._begining_setup()
 	_ready_child()
+	await SoundManager.loaded
+	if SoundManager.has_loaded:
+		SoundManager.play("battle","battleStart")
+	await MusicManager.loaded
+	if MusicManager.has_loaded:
+		MusicManager.play("combat","music")
+		MusicManager.enable_stem("melody")
+		MusicManager.enable_stem("wind_1")
 	
 
 func _reset():

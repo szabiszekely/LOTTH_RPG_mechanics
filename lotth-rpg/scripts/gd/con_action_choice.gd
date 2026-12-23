@@ -80,6 +80,7 @@ func act_disappear():
 # when option pressed then we just add it to an Array of all the options that will run in the end, and deduct
 # 1 of the maximum of options a player can choose!
 func action_button_pressed(extra_arg_0: StringName) -> void:
+	SoundManager.play("menu","select")
 	for i in list_of_buttons:
 		if i.name == extra_arg_0:
 			#print(player.p_index)
@@ -94,3 +95,7 @@ func action_button_pressed(extra_arg_0: StringName) -> void:
 			initiative.sorted_player[player.p_index]._play_out_tick_down()
 			if initiative.sorted_player[player.p_index].PlayOutOptions != 0:
 					enemy.call_menu_appear()
+
+
+func focused() -> void:
+	SoundManager.play("menu","menuMove")

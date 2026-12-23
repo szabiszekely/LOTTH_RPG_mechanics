@@ -66,6 +66,9 @@ func _Does_opponent_exist(list:Array,is_this_heal):
 
 
 func _actions(stack):
+	MusicManager.enable_stem("wind_2")
+	MusicManager.disable_stem("wind_1")
+
 	Menu.menu_can_be_canled = false
 	var play_out_action = [] ## all characters action in initiative order
 	var all_running_characters = [] ## all running characters
@@ -129,8 +132,8 @@ func _actions(stack):
 		Menu.vanish()
 		initiative.timeSpentBetweenTurns = baseTiming
 		RefrenceNode.Order._slide_down_the_order(len(initiative.all_rolls))
-		if i[0] != "pass_character":
-			i[2]._character_outline_hide()
+		#if i[0] != "pass_character":
+		i[2]._character_outline_hide()
 	#------------------END of FOR CYCLE-------------------------
 	for i in initiative.all_rolls:
 		if i[-1] != null:
@@ -172,5 +175,7 @@ func _actions(stack):
 		instance.won_or_lost = battleEnd_Won_or_Lost
 		instance._write()
 		instance._victory_screen_fade_in()
+	MusicManager.enable_stem("wind_1")
+	MusicManager.disable_stem("wind_2")
 
 	#-------------------------------------------

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqb21hkbdfrdq"
+path="res://.godot/imported/1 Hour of Calm and Relaxing Wind Sounds for Sleep, Stress Relief, Study,....ogg-eb29824f34c05bb826f66e8a0728a4dd.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/Music/1 Hour of Calm and Relaxing Wind Sounds for Sleep, Stress Relief, Study,....ogg"
+dest_files=["res://.godot/imported/1 Hour of Calm and Relaxing Wind Sounds for Sleep, Stress Relief, Study,....ogg-eb29824f34c05bb826f66e8a0728a4dd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

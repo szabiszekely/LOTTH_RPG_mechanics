@@ -65,6 +65,7 @@ func bag_disappear():
 # when you press an item you add it to the quee
 func _on_item_list_item_activated(index: int) -> void:
 	#print(item_list)
+	SoundManager.play("menu","select")
 	var my_data = Data.get_item_data(item_list[index][0])
 	#print(my_data)
 	menu_system.vanish()
@@ -151,6 +152,7 @@ func _is_uuid_exist(uuid):
 
 
 func _on_inventory_item_selected(index: int) -> void:
+	SoundManager.play("menu","menuMove")
 	var item_selected = int(item_list[index][0])
 	var get_texture = "res://assets/sprite/Items/" + Data.get_texture_name(item_selected)
 	item_description.item_image_box.texture = load(get_texture)

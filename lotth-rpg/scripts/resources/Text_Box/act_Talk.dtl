@@ -1,5 +1,5 @@
 [style name="Normal_Textbox"]
-if {name} == "Baller" or {name} == "Baller Lazier":
+if {name} == "Baller" or {name} == "Lazier Baller":
 	> You started Talking about your favorite food\
 	> Baller became calmer!
 elif {name} == "Him":
@@ -14,3 +14,4 @@ elif {name} == "":
 	> But nobody is here to talk to you.
 elif {name} != "":
 	> No Target was found Check enemy name or if target the correct enemy!
+	> Currently used name {name}

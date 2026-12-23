@@ -60,6 +60,7 @@ func run_disappear():
 # mash to increase the break out sequence up to a 100
 	
 func breaking_out_func() -> void:
+	SoundManager.play("menu","select")
 	player.all_p_actions.push_back(["run",0,initiative.sorted_player[player.p_index]])
 	menu.vanish()
 	initiative.sorted_player[player.p_index]._play_out_tick_down()
@@ -69,6 +70,7 @@ func breaking_out_func() -> void:
 
 
 func spare_func() -> void:
+	SoundManager.play("menu","select")
 	var spared = 0
 	for i in enemy.enemies:
 		if i.Fight_stats.EMP >= i.Fight_stats.MAX_EMP:
@@ -106,3 +108,7 @@ func spare_func() -> void:
 		RefrenceNode.MainNode._reset()
 		instance.queue_free()
 		
+
+
+func _on_focus_entered() -> void:
+	SoundManager.play("menu","menuMove")

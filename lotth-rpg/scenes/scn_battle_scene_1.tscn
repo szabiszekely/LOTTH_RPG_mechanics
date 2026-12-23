@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=4 uid="uid://cnj4khiyopq7m"]
+[gd_scene load_steps=57 format=4 uid="uid://cnj4khiyopq7m"]
 
 [ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_byh47"]
 [ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_iowgj"]
@@ -11,14 +11,23 @@
 [ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="6_oxvkq"]
 [ext_resource type="PackedScene" uid="uid://dbcc2rhtnxow3" path="res://scenes/mod_audio_module.tscn" id="7_sa2bn"]
 [ext_resource type="PackedScene" uid="uid://l5f740mb43yc" path="res://scenes/scn_Player_1.tscn" id="7_wnwgh"]
+[ext_resource type="Script" uid="uid://ce4663ihappnk" path="res://addons/resonate/sound_manager/sound_bank.gd" id="8_j75ph"]
 [ext_resource type="Resource" uid="uid://crwr284rccjgq" path="res://scripts/resources/Decks/Lil_guy_deck.tres" id="8_sa2bn"]
+[ext_resource type="Script" uid="uid://36xmqkvux3vt" path="res://addons/resonate/sound_manager/sound_event_resource.gd" id="9_ko4ly"]
 [ext_resource type="Resource" uid="uid://bv1ssilnspy62" path="res://scripts/resources/Text_Box/Alex.dch" id="9_maoo0"]
 [ext_resource type="Script" uid="uid://bio6jtqwn30c7" path="res://scripts/resources/CH/resrc_Basic_stats.gd" id="10_3bun2"]
+[ext_resource type="AudioStream" uid="uid://f3en8475evh1" path="res://assets/audio/SFX/sfx_battle_starts.mp3" id="10_a0dkr"]
+[ext_resource type="Script" uid="uid://tcthnorjpgue" path="res://addons/resonate/music_manager/music_bank.gd" id="11_f5jtt"]
 [ext_resource type="Resource" uid="uid://bo7kw3v2nra6b" path="res://scripts/resources/Text_Box/Myna.dch" id="11_j75ph"]
+[ext_resource type="Script" uid="uid://b7b808lp7kq7n" path="res://addons/resonate/music_manager/music_track_resource.gd" id="12_qkqdd"]
 [ext_resource type="Resource" uid="uid://co36r3liwrti8" path="res://scripts/resources/Text_Box/Huba.dch" id="13_a0dkr"]
+[ext_resource type="Script" uid="uid://ddb2xi0y6ub48" path="res://addons/resonate/music_manager/music_stem_resource.gd" id="13_lsh8y"]
 [ext_resource type="Texture2D" uid="uid://dndhilqw6qlwf" path="res://assets/sprite/Player/spr_Portrait_Icon.png" id="13_oxvkq"]
+[ext_resource type="AudioStream" uid="uid://cjqa1e77od6ta" path="res://assets/audio/Music/Adventurer's First Battle   D&D TTRPG Combat Music   1 Hour.ogg" id="14_ait1m"]
 [ext_resource type="Texture2D" uid="uid://cc7obgis0s0ab" path="res://assets/sprite/Player/spr_Portrait_Icon_diff2.png" id="14_mh5d7"]
+[ext_resource type="AudioStream" uid="uid://ckrq15dxmq3r0" path="res://assets/audio/Music/1 Hour of Smooth Wind Sounds to Fall Asleep.ogg" id="15_ok83x"]
 [ext_resource type="Script" uid="uid://cg06exgelwcxu" path="res://scripts/gd/scr_enemy_group.gd" id="15_qkqdd"]
+[ext_resource type="AudioStream" uid="uid://cqb21hkbdfrdq" path="res://assets/audio/Music/1 Hour of Calm and Relaxing Wind Sounds for Sleep, Stress Relief, Study,....ogg" id="16_6yonr"]
 [ext_resource type="PackedScene" uid="uid://c3w40nucf3oud" path="res://scenes/scn_Baller_enemy.tscn" id="16_lsh8y"]
 [ext_resource type="Texture2D" uid="uid://b1dtiuko3vgnp" path="res://assets/sprite/Player/spr_Portrait_Icon_diff3.png" id="16_oxvkq"]
 [ext_resource type="Script" uid="uid://cx5ba8cqethcy" path="res://scripts/resources/Enemy AI/resrc_BallerAI.gd" id="17_ait1m"]
@@ -27,6 +36,40 @@
 [ext_resource type="Texture2D" uid="uid://cyrxfj2klqis7" path="res://assets/sprite/Simple Enemie/spr_Portrait_Icon_baller_different.png" id="19_6yonr"]
 [ext_resource type="PackedScene" uid="uid://bokwx0ajkfdcy" path="res://scenes/scn_UI_battle_menu.tscn" id="20_aqp4o"]
 [ext_resource type="Texture2D" uid="uid://ccno3uytf1q74" path="res://assets/sprite/BG and Tile/Background.png" id="22_byh47"]
+
+[sub_resource type="Resource" id="Resource_f5jtt"]
+script = ExtResource("9_ko4ly")
+name = "battleStart"
+volume = -6.0
+streams = Array[AudioStream]([ExtResource("10_a0dkr")])
+metadata/_custom_type_script = "uid://36xmqkvux3vt"
+
+[sub_resource type="Resource" id="Resource_aqp4o"]
+script = ExtResource("13_lsh8y")
+name = "melody"
+volume = -16.0
+stream = ExtResource("14_ait1m")
+metadata/_custom_type_script = "uid://ddb2xi0y6ub48"
+
+[sub_resource type="Resource" id="Resource_2n6vl"]
+script = ExtResource("13_lsh8y")
+name = "wind_1"
+volume = -18.0
+stream = ExtResource("15_ok83x")
+metadata/_custom_type_script = "uid://ddb2xi0y6ub48"
+
+[sub_resource type="Resource" id="Resource_u7x1s"]
+script = ExtResource("13_lsh8y")
+name = "wind_2"
+volume = -18.0
+stream = ExtResource("16_6yonr")
+metadata/_custom_type_script = "uid://ddb2xi0y6ub48"
+
+[sub_resource type="Resource" id="Resource_ait1m"]
+script = ExtResource("12_qkqdd")
+name = "music"
+stems = Array[ExtResource("13_lsh8y")]([SubResource("Resource_aqp4o"), SubResource("Resource_2n6vl"), SubResource("Resource_u7x1s")])
+metadata/_custom_type_script = "uid://b7b808lp7kq7n"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1uqaj"]
 texture = ExtResource("4_irkjr")
@@ -274,6 +317,20 @@ script = ExtResource("5_irkjr")
 [node name="DialogicModule" parent="." instance=ExtResource("3_iowgj")]
 
 [node name="AudioModule" parent="." instance=ExtResource("7_sa2bn")]
+
+[node name="SoundBank" type="Node" parent="."]
+script = ExtResource("8_j75ph")
+label = "battle"
+mode = 3
+events = Array[ExtResource("9_ko4ly")]([SubResource("Resource_f5jtt")])
+metadata/_custom_type_script = "uid://ce4663ihappnk"
+
+[node name="MusicBank" type="Node" parent="."]
+script = ExtResource("11_f5jtt")
+label = "combat"
+mode = 3
+tracks = Array[ExtResource("12_qkqdd")]([SubResource("Resource_ait1m")])
+metadata/_custom_type_script = "uid://tcthnorjpgue"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 visible = false

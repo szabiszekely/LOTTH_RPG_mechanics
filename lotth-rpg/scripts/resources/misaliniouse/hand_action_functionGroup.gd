@@ -34,6 +34,7 @@ func switching_stats_check():
 	Dialogic.VAR.MAX_EMP = enemy_stats.MAX_EMP
 
 func start_dialog():
+	print(Dialogic.VAR.get_variable("name"))
 	source.initiative.doTrapForLoop = true
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	RefrenceNode.DialogicControl._start_dialog(timeline)
