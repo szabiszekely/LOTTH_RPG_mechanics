@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cfnaj12a06bki" path="res://scenes/con_action_panel_choice.tscn" id="1_ypt22"]
 [ext_resource type="PackedScene" uid="uid://drsb61u4ojdtf" path="res://scenes/con_run_panel_choice.tscn" id="2_82t3g"]
 [ext_resource type="StyleBox" uid="uid://b6k6fhduqhal3" path="res://scripts/resources/simple_menu_theme.tres" id="3_4xss1"]
+[ext_resource type="StyleBox" uid="uid://bcvhn8k6nhp6a" path="res://scripts/resources/selected_menu_theme.tres" id="3_kqb6l"]
 [ext_resource type="Script" uid="uid://ce4663ihappnk" path="res://addons/resonate/sound_manager/sound_bank.gd" id="4_2vjiu"]
 [ext_resource type="PackedScene" uid="uid://chai7qifs70d2" path="res://scenes/con_bagpack_panel_choice.tscn" id="4_3toum"]
 [ext_resource type="PackedScene" uid="uid://cik4k3fvdqebn" path="res://scenes/con_order_counter_indicator.tscn" id="5_180k0"]
@@ -28,22 +29,6 @@ corner_radius_bottom_left = 5
 corner_detail = 4
 shadow_color = Color(0, 0, 0, 0.392157)
 shadow_size = 50
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83ulq"]
-bg_color = Color(0.63, 0.60732, 0.2898, 0.392157)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.65098, 0.568627, 0.278431, 0.12549)
-border_blend = true
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-corner_detail = 4
-shadow_color = Color(0.17, 0.167903, 0.1071, 0.27451)
-shadow_size = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h407m"]
 bg_color = Color(0.631373, 0.607843, 0.290196, 0.392157)
@@ -158,7 +143,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = ExtResource("3_4xss1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7dry1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_83ulq")
+theme_override_styles/hover = ExtResource("3_kqb6l")
 theme_override_styles/focus = SubResource("StyleBoxFlat_h407m")
 text = "Abilities"
 script = ExtResource("5_fday4")
@@ -172,7 +157,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_koyoc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7dry1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_83ulq")
+theme_override_styles/hover = ExtResource("3_kqb6l")
 theme_override_styles/focus = SubResource("StyleBoxFlat_h407m")
 text = "Action"
 script = ExtResource("5_fday4")
@@ -188,7 +173,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_fday4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7dry1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_83ulq")
+theme_override_styles/hover = ExtResource("3_kqb6l")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_osco5")
 theme_override_styles/focus = SubResource("StyleBoxFlat_h407m")
 text = "Movement"
@@ -204,7 +189,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = ExtResource("3_4xss1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7dry1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_83ulq")
+theme_override_styles/hover = ExtResource("3_kqb6l")
 theme_override_styles/focus = SubResource("StyleBoxFlat_h407m")
 text = "Bagpack"
 script = ExtResource("5_fday4")
@@ -222,7 +207,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = ExtResource("3_4xss1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7dry1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_83ulq")
+theme_override_styles/hover = ExtResource("3_kqb6l")
 theme_override_styles/focus = SubResource("StyleBoxFlat_h407m")
 shortcut_feedback = false
 shortcut_in_tooltip = false
@@ -278,6 +263,7 @@ scale = Vector2(0.95, 0.95)
 mouse_filter = 2
 
 [node name="Run_Panel_choice" parent="." instance=ExtResource("2_82t3g")]
+visible = false
 offset_left = 1043.0
 offset_top = 845.0
 offset_right = 1197.0

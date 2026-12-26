@@ -33,6 +33,7 @@ func _ready() -> void:
 		MusicManager.play("combat","music")
 		MusicManager.enable_stem("melody")
 		MusicManager.enable_stem("wind_1")
+		MusicManager.stop(0.1)
 	
 
 func _reset():

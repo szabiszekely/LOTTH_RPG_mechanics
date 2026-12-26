@@ -1,4 +1,4 @@
-[gd_scene load_steps=113 format=3 uid="uid://c3w40nucf3oud"]
+[gd_scene load_steps=116 format=3 uid="uid://c3w40nucf3oud"]
 
 [ext_resource type="Script" uid="uid://bkgxjyxp2gurg" path="res://scripts/gd/scr_enemy_control.gd" id="1_pbqx5"]
 [ext_resource type="Texture2D" uid="uid://cyy1lqnxket53" path="res://assets/sprite/Simple Enemie/spr_Portrait_Icon_baller.png" id="2_gg1ba"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://03iikdxlfaja" path="res://assets/sprite/Simple Enemie/spr_Baller_KO.png" id="5_cyr8h"]
 [ext_resource type="Shader" uid="uid://cunpnsww68d3n" path="res://scripts/gdshader/Pixel_Shader.gdshader" id="5_h14ga"]
 [ext_resource type="Texture2D" uid="uid://b02hk34luoif5" path="res://assets/sprite/Simple Enemie/spr_Baller_tired.png" id="7_vev7h"]
+[ext_resource type="Texture2D" uid="uid://hk51i8w3505s" path="res://assets/sprite/Projectile/spr_shine_3.png" id="10_cw2vx"]
 [ext_resource type="Texture2D" uid="uid://cjii3gbml0xmg" path="res://assets/sprite/Items/spike.png" id="10_fvuha"]
 [ext_resource type="Script" uid="uid://d2hyfpaleka42" path="res://addons/ProCam2D/scripts/pcam_target.gd" id="12_wuf5g"]
 
@@ -764,6 +765,28 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 radius = 6.1258116
 height = 16.666668
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h14ga"]
+shader = ExtResource("5_h14ga")
+shader_parameter/outline_color = Color(1, 1, 1, 0)
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_time_scale = 0.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_punea"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 90.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 2.9999976
+radial_accel_min = -18.000002
+radial_accel_max = 17.999998
+damping_min = 3.0000002
+damping_max = 3.0000002
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f33j1"]
 size = Vector2(12.2516, 17.7778)
 
@@ -805,8 +828,17 @@ shape = SubResource("CapsuleShape2D_1inbq")
 
 [node name="Indicator" type="Sprite2D" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_h14ga")
 position = Vector2(-3, -38)
 texture = ExtResource("2_htaiq")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Indicator"]
+z_index = -1
+texture = ExtResource("10_cw2vx")
+lifetime = 2.0
+explosiveness = 0.4
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_punea")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
@@ -837,3 +869,6 @@ texture = ExtResource("10_fvuha")
 use_fixed_seed = true
 seed = 2235566869
 process_material = SubResource("ParticleProcessMaterial_h14ga")
+
+[node name="EMP_POS" type="Marker2D" parent="."]
+position = Vector2(14, 12)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=4 uid="uid://cnj4khiyopq7m"]
+[gd_scene load_steps=58 format=4 uid="uid://cnj4khiyopq7m"]
 
 [ext_resource type="Script" uid="uid://bjxp4trjj60pn" path="res://scripts/gd/scr_battle_scene_1.gd" id="1_byh47"]
 [ext_resource type="PackedScene" uid="uid://bf2h0hpyka6jt" path="res://scenes/mod_refrence_cross_road.tscn" id="2_iowgj"]
@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://ceoxffac0ib6m" path="res://scripts/gd/hand_run_turn.gd" id="5_irkjr"]
 [ext_resource type="Script" uid="uid://dvbmpv5vnbn2t" path="res://scripts/gd/UNUSED_navigation_region_2d.gd" id="5_mh5d7"]
 [ext_resource type="Script" uid="uid://1ptjq2cq8aux" path="res://scripts/gd/scr_player_group.gd" id="6_oxvkq"]
-[ext_resource type="PackedScene" uid="uid://dbcc2rhtnxow3" path="res://scenes/mod_audio_module.tscn" id="7_sa2bn"]
 [ext_resource type="PackedScene" uid="uid://l5f740mb43yc" path="res://scenes/scn_Player_1.tscn" id="7_wnwgh"]
 [ext_resource type="Script" uid="uid://ce4663ihappnk" path="res://addons/resonate/sound_manager/sound_bank.gd" id="8_j75ph"]
 [ext_resource type="Resource" uid="uid://crwr284rccjgq" path="res://scripts/resources/Decks/Lil_guy_deck.tres" id="8_sa2bn"]
@@ -17,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://bv1ssilnspy62" path="res://scripts/resources/Text_Box/Alex.dch" id="9_maoo0"]
 [ext_resource type="Script" uid="uid://bio6jtqwn30c7" path="res://scripts/resources/CH/resrc_Basic_stats.gd" id="10_3bun2"]
 [ext_resource type="AudioStream" uid="uid://f3en8475evh1" path="res://assets/audio/SFX/sfx_battle_starts.mp3" id="10_a0dkr"]
+[ext_resource type="AudioStream" uid="uid://be01gw6hx5q67" path="res://assets/audio/SFX/sfx_cancel.mp3" id="10_ait1m"]
 [ext_resource type="Script" uid="uid://tcthnorjpgue" path="res://addons/resonate/music_manager/music_bank.gd" id="11_f5jtt"]
 [ext_resource type="Resource" uid="uid://bo7kw3v2nra6b" path="res://scripts/resources/Text_Box/Myna.dch" id="11_j75ph"]
 [ext_resource type="Script" uid="uid://b7b808lp7kq7n" path="res://addons/resonate/music_manager/music_track_resource.gd" id="12_qkqdd"]
@@ -42,6 +42,13 @@ script = ExtResource("9_ko4ly")
 name = "battleStart"
 volume = -6.0
 streams = Array[AudioStream]([ExtResource("10_a0dkr")])
+metadata/_custom_type_script = "uid://36xmqkvux3vt"
+
+[sub_resource type="Resource" id="Resource_ok83x"]
+script = ExtResource("9_ko4ly")
+name = "EMP"
+volume = -5.0
+streams = Array[AudioStream]([ExtResource("10_ait1m")])
 metadata/_custom_type_script = "uid://36xmqkvux3vt"
 
 [sub_resource type="Resource" id="Resource_aqp4o"]
@@ -203,12 +210,12 @@ name = "Baller"
 Id = 0
 Sid = 100
 Friend_or_Foe = 1
-MAX_HP = 17
-MAX_ENG = 20
+MAX_HP = 5
+MAX_ENG = 5
 Enemy_AI_type = "Angry"
 PlayerDeck = ExtResource("18_ok83x")
 Defense = 2
-MAX_EMP = 1
+MAX_EMP = 10
 Base_Phisical_Attack = 2
 Speed = 1
 
@@ -316,13 +323,11 @@ script = ExtResource("5_irkjr")
 
 [node name="DialogicModule" parent="." instance=ExtResource("3_iowgj")]
 
-[node name="AudioModule" parent="." instance=ExtResource("7_sa2bn")]
-
 [node name="SoundBank" type="Node" parent="."]
 script = ExtResource("8_j75ph")
 label = "battle"
 mode = 3
-events = Array[ExtResource("9_ko4ly")]([SubResource("Resource_f5jtt")])
+events = Array[ExtResource("9_ko4ly")]([SubResource("Resource_f5jtt"), SubResource("Resource_ok83x")])
 metadata/_custom_type_script = "uid://ce4663ihappnk"
 
 [node name="MusicBank" type="Node" parent="."]
@@ -396,14 +401,15 @@ texture = ExtResource("17_wnwgh")
 script = ExtResource("15_qkqdd")
 
 [node name="Enemy" parent="NavigationRegion2D/enemy_group" instance=ExtResource("16_lsh8y")]
-position = Vector2(117, 3)
+position = Vector2(117, 13)
 EnemyAI = SubResource("Resource_6hxp8")
 CharacterName = "Baller_test1"
+Local_or_Global_Stats = false
 Fight_stats = SubResource("Resource_aihkf")
 MaxPlayOutOptions = 1
 
 [node name="Enemy2" parent="NavigationRegion2D/enemy_group" instance=ExtResource("16_lsh8y")]
-position = Vector2(170, 2)
+position = Vector2(170, 12)
 EnemyAI = SubResource("Resource_lh1mx")
 CharacterName = "Baller_test2"
 Fight_stats = SubResource("Resource_mo7hs")
@@ -411,14 +417,14 @@ Turn_portriat = ExtResource("19_6yonr")
 MaxPlayOutOptions = 1
 
 [node name="Enemy3" parent="NavigationRegion2D/enemy_group" instance=ExtResource("16_lsh8y")]
-position = Vector2(122, 70)
+position = Vector2(122, 80)
 EnemyAI = SubResource("Resource_dt3sk")
 CharacterName = "Baller_test3"
 Fight_stats = SubResource("Resource_t4b5j")
 MaxPlayOutOptions = 1
 
 [node name="Enemy4" parent="NavigationRegion2D/enemy_group" instance=ExtResource("16_lsh8y")]
-position = Vector2(175, 71)
+position = Vector2(175, 81)
 EnemyAI = SubResource("Resource_mag4a")
 CharacterName = "Baller_test4"
 Fight_stats = SubResource("Resource_r0suc")
@@ -444,6 +450,7 @@ offset_bottom = 849.0
 scale = Vector2(0.865, 0.865)
 
 [node name="Background" type="Sprite2D" parent="."]
+z_index = -10
 position = Vector2(-9, -253)
 scale = Vector2(2, 2)
 texture = ExtResource("22_byh47")

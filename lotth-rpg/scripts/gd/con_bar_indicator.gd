@@ -178,7 +178,16 @@ func _reset_action_indicator():
 
 func _emp_bar(amount):
 	if not emp_bar == null:
-		self.emp_bar._increase_emp(amount)
+		for i in amount:
+			if assined_characters.Fight_stats.MAX_EMP > assined_characters.Fight_stats.EMP:
+				assined_characters.Fight_stats.EMP += 1
+				self.emp_bar._increase_emp(1,i)
+			else:
+				print("EMP gain has reached the maximum or something went wrong in the code!")
+				break
+			await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(1).timeout
+		emp_bar.emp_animation_finished.emit()
 
 func _hp_and_eng_to_max():
 	assined_characters.Fight_stats.HP = assined_characters.Fight_stats.MAX_HP

@@ -11,7 +11,7 @@ resource_local_to_scene = true
 shader = ExtResource("1_a1m6u")
 shader_parameter/bar_mode = 0
 shader_parameter/fill_mode = 0
-shader_parameter/segment_count = 35
+shader_parameter/segment_count = 12
 shader_parameter/discrete_fill_amount = 0
 shader_parameter/fade_fill_amount = 1.0
 shader_parameter/pour_fill_amount = 1.0
@@ -59,7 +59,7 @@ shader_parameter/vertical_gradient = true
 shader_parameter/V_gradient_strength = 0.3970000188575
 shader_parameter/horizontal_gradient = false
 shader_parameter/H_gradient_strength = 0.75
-shader_parameter/segment_gap = -0.00399995268999997
+shader_parameter/segment_gap = -0.003999952689999975
 shader_parameter/universal_border_size = 0.1
 shader_parameter/horizontal_border_size = 1.0
 shader_parameter/inner_border_thickness_multiplier = 1.0
@@ -86,6 +86,7 @@ offset_bottom = -688.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_kuqpx")
 
 [node name="BG" type="ColorRect" parent="."]
@@ -96,13 +97,13 @@ offset_right = 103.04553
 offset_bottom = 58.617332
 color = Color(0.093, 0.15, 0.11200001, 1)
 
-[node name="EMP_Meter" type="ColorRect" parent="."]
+[node name="EMP_Meter" type="ColorRect" parent="BG"]
 material = SubResource("ShaderMaterial_yrb25")
 layout_mode = 0
-offset_left = 3.0
-offset_top = 4.0539174
-offset_right = 101.21325
-offset_bottom = 60.904224
+offset_left = -1.244461
+offset_top = -2.2972178
+offset_right = 96.96879
+offset_bottom = 54.55309
 script = ExtResource("2_kuqpx")
 
 [node name="EMP_Bar_Border" type="Panel" parent="."]

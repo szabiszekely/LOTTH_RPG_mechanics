@@ -24,6 +24,11 @@ func _vanish_dialog():
 func _appear_dialog():
 		_tween_dialog(-180.0,0.2,false,407,-420)
 
+func _hide_dialog():
+	dialog_main.hide()
+
+func _show_dialog():
+	dialog_main.show()
 
 #dialog vanish
 func _tween_dialog(to_where,how_fast,_hide_or_show,to_where_right,to_where_left):

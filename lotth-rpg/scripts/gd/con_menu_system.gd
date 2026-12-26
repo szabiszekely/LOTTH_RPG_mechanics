@@ -89,6 +89,9 @@ func _process(_delta: float) -> void:
 		# bring up the menu and a static dialouge box
 		Menu_state.MENU:
 			if menu_container == true:
+				if same(enemy_group._get_all_spare_able()):
+					RefrenceNode.RunHandler.button_blink()
+				
 				if RefrenceNode.MainNode.which_battle != "HIDE":
 					RefrenceNode.DialogicControl._start_dialog("stat_baller")
 					RefrenceNode.DialogicControl._appear_dialog()
@@ -362,3 +365,10 @@ func _on_run_pressed() -> void:
 	SoundManager.play("menu","select")
 	run_container = true
 	current_state = Menu_state.RUN
+
+func same(a : Array) -> bool:
+	if a.size() == 0: return false # or true? idk
+	var first = true
+	for item in a:
+		if item != first: return false
+	return true

@@ -24,6 +24,18 @@ func _ready() -> void:
 		i.focus_mode = Control.FOCUS_NONE
 	#run_appear()
 
+func button_blink():
+	var blink_tween: Tween = create_tween()
+	#blink_tween.set_parallel(true)
+	blink_tween.set_loops()
+	blink_tween.tween_property(menu.run,"self_modulate",Color("ffc400"),0.5)
+	blink_tween.tween_property(spare,"self_modulate",Color("ffc400"),0.5)
+
+	blink_tween.tween_property(menu.run,"self_modulate",Color.WHITE,0.5)
+	blink_tween.tween_property(spare,"self_modulate",Color.WHITE,0.5)
+
+
+
 func run_appear():
 	for i in [break_out,spare]:
 		i.modulate = Color.WHITE
@@ -74,15 +86,15 @@ func spare_func() -> void:
 	var spared = 0
 	for i in enemy.enemies:
 		if i.Fight_stats.EMP >= i.Fight_stats.MAX_EMP:
-			print("Done")
 			spared += 1
 		else:
 			print_debug("Can't let them go, they still not reached they Max EMP?")
 	# EMP reached, fight end HERE
 	if spared == len(enemy.enemies) and enemy.enemies[0].CharacterName != "Him_Hand":
 		menu.current_state = menu.Menu_state.ALL_GONE
-		menu.vanish()
 		RefrenceNode.DialogicControl._vanish_dialog()
+		RefrenceNode.DialogicControl._hide_dialog()
+		menu.vanish()
 		break_out.disabled = true
 		spare.disabled = true
 		spare.release_focus()

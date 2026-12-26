@@ -45,6 +45,14 @@ func _process(_delta: float) -> void:
 	if not menu.visible and start_choosing == true and len(enemies) != 1:
 		# when pressed one derections than it moves up or down in the list and if that list is out of context 
 		# than it loops back around!
+		if enemies[sub_e_index].spareable:
+			enemies[sub_e_index].focus.material.set_shader_parameter("outline_color",Color("ffc400"))
+			enemies[sub_e_index].focus.get_node("GPUParticles2D").show()
+		else:
+			enemies[sub_e_index].focus.material.set_shader_parameter("outline_color",Color.TRANSPARENT)
+			enemies[sub_e_index].focus.get_node("GPUParticles2D").hide()
+			
+			
 		if Input.is_action_just_pressed("ui_up") or Input.is_action_just_pressed("ui_left"):
 			if sub_e_index > 0:
 				sub_e_index -= 1
@@ -85,7 +93,7 @@ func _process(_delta: float) -> void:
 
 func _player_action_to_enemy():
 	# the enemy has its own act options other than check,focus and guard and than that is send to act_options where it gets added!
-
+	
 		
 	if menu_system.act == true:
 		menu_system.act = false
@@ -154,3 +162,9 @@ func _get_second_children():
 # callable function to get all the children even after the _ready function
 func _get_me_some_of_that_gd_children_enemy():
 	enemies = get_children()
+
+func _get_all_spare_able():
+	var temp: Array = []
+	for i in enemies:
+		temp.append(i.spareable)
+	return temp

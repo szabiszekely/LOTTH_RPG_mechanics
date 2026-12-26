@@ -3,6 +3,7 @@ extends BattleMain
 #@export var kb_force = 5.0
 
 #func _ready_child():
+	
 	#enemy_group.enemies[1]._take_damage(100,0,enemy_group.enemies[0])
 	#enemy_group.enemies[2]._take_damage(100,0,enemy_group.enemies[0])
 	#enemy_group.enemies[3]._take_damage(100,0,enemy_group.enemies[0])
@@ -63,9 +64,17 @@ func _process(_delta: float) -> void:
 		#player_group.player[1].queue_free()
 		pass
 	if Input.is_action_just_pressed("1"):
+		RefrenceNode.DialogicControl._hide_dialog()
+		#if MusicManager.has_loaded:
+			#MusicManager.stop()
 		#print(Data.get_item_turn_timer("Spike"))
 		#for i in var_Reset_Remembering.World_type_flags.EnemyBeastiery:
 			#i.get_script().get_script_property_list()
 		#RefrenceNode.EnemyGroup._get_me_some_of_that_gd_children_enemy()
 		#RefrenceNode.PlayerGroup._get_me_some_of_that_gd_children_player()
 		pass
+	if Input.is_action_just_pressed("2"):
+		enemy_group.enemies[0].emp_gained(12)
+		enemy_group.enemies[1].emp_gained(1)
+		enemy_group.enemies[2].emp_gained(1)
+		enemy_group.enemies[3].emp_gained(1)
